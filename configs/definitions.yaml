@@ -1,0 +1,14 @@
+random_seed: 42
+
+credit_risk:
+  default_dpd_threshold: 90
+  label_window_months: 12
+  require_full_window: true
+
+early_warning:
+  delinquency_dpd_threshold: 30
+  horizon_days: 60
+  snapshot_frequency: month_end
+  eligible_current_dpd_max: 29
+
+risk_bands: {}
