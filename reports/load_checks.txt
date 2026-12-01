@@ -1,0 +1,41 @@
+          t          |  count  
+---------------------+---------
+ loans               |   35000
+ customers           |   50000
+ loan_applications   |   50000
+ loan_status_history |  850828
+ repayments          |  802533
+ repayment_schedules | 1409076
+(6 rows)
+
+ approval_pct 
+--------------
+         70.0
+(1 row)
+
+ bad_payments 
+--------------
+            0
+(1 row)
+
+ max_principal_diff 
+--------------------
+               0.51
+(1 row)
+
+ loan_status | count 
+-------------+-------
+ active      | 23313
+ closed      |  8302
+ written_off |  3385
+(3 rows)
+
+ dpd_bucket | count  
+------------+--------
+ 0          | 820225
+ 1-30       |   6305
+ 31-60      |   4985
+ 61-90      |   4474
+ 90+        |  14839
+(5 rows)
+

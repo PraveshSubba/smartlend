@@ -12,6 +12,12 @@ from smartlend.data_generation.reference import (
 )
 from smartlend.finance.loan_math import emi_reducing_vec
 
+# Affordability: planned EMI / income ~ Beta(mean, kappa). SIMULATION ASSUMPTIONS.
+EMI_RATIO_MEAN = {"salaried": 0.28, "self_employed_professional": 0.22, "self_employed_business": 0.30,
+                  "transport_operator": 0.35, "agriculturist": 0.38}
+EMI_RATIO_KAPPA = 16.4
+MIN_INCOME = 10_000.0
+
 
 def _make_branches(rng: np.random.Generator):
     rows, ids_by_state, bid = [], {}, 0
@@ -29,7 +35,6 @@ def _make_branches(rng: np.random.Generator):
 def build_population(cfg: dict, rng: np.random.Generator) -> dict:
     n = int(cfg["n_customers"])
     branches, ids_by_state = _make_branches(rng)
-    region_of = {s: v[0] for s, v in STATES.items()}
 
     # ---- dates (sorted so ids increase with time)
     start = np.datetime64(cfg["application_start"], "D")
@@ -51,14 +56,10 @@ def build_population(cfg: dict, rng: np.random.Generator) -> dict:
     z = rng.normal(size=n)
     eps = rng.normal(size=n)
 
-    # ---- customers
+    # ---- customer attributes (income is derived later from affordability)
     emp_names = list(EMPLOYMENT)
     emp = rng.choice(emp_names, size=n, p=[EMPLOYMENT[e]["share"] for e in emp_names])
     age = np.clip(rng.normal(38, 9, n), 21, 65)
-    income_median = np.array([EMPLOYMENT[e]["income_median"] for e in emp], dtype=float)
-    true_income = np.round(income_median * np.exp(rng.normal(0, 0.5, n) + 0.10 * z + 0.008 * (age - 38)), -2)
-    miss_p = np.where(emp == "agriculturist", cfg["missing"]["income_agriculturist"], cfg["missing"]["income_default"])
-    income_obs = np.where(rng.random(n) < miss_p, np.nan, true_income)
 
     business_category = np.full(n, None, dtype=object)
     for e, cats in BUSINESS_CATEGORIES.items():
@@ -70,13 +71,6 @@ def build_population(cfg: dict, rng: np.random.Generator) -> dict:
 
     dob = app_date - np.rint(age * 365.25).astype("int64").astype("timedelta64[D]")
     created = app_date - rng.integers(0, 31, n).astype("timedelta64[D]")
-
-    customers = pd.DataFrame({
-        "customer_id": np.arange(1, n + 1), "date_of_birth": pd.to_datetime(dob),
-        "employment_type": emp, "business_category": business_category,
-        "monthly_income": income_obs, "business_vintage_yrs": vintage,
-        "home_state": home_state, "created_date": pd.to_datetime(created),
-    })
 
     # ---- vehicles
     cat = np.empty(n, dtype=object)
@@ -126,20 +120,36 @@ def build_population(cfg: dict, rng: np.random.Generator) -> dict:
     prev_del = np.where(ntc, 0, np.minimum(rng.poisson(np.clip(np.exp(-0.8 - 0.7 * z), 0, 3)), 6))
     prev_def = np.where(ntc, 0, np.minimum(rng.poisson(np.clip(0.02 * np.exp(-0.9 * z), 0, 0.5)), 3))
     active_loans = np.where(ntc, 0, rng.poisson(0.9, n))
-    obligations = np.round(active_loans * true_income * rng.uniform(0.05, 0.12, n), -2)
 
     # ---- pricing (risk-based on observable bureau; flagged for Phase 8 leakage review)
     spread = np.clip((720 - bureau_filled) / 100 * 1.5, -1.0, 4.5)
     rate = vspec("base_rate") + spread + 1.5 * ntc + 1.5 * (~is_new) + rng.normal(0, 0.4, n)
     rate = np.round(np.clip(rate, 7, 24), 2)
     emi = np.round(emi_reducing_vec(requested, rate, tenure), 2)
+
+    # ---- income derived from affordability: income = EMI / ratio (disciplined borrowers a bit more conservative)
+    mean_r = np.array([EMI_RATIO_MEAN[e] for e in emp])
+    ratio = rng.beta(mean_r * EMI_RATIO_KAPPA, (1 - mean_r) * EMI_RATIO_KAPPA) * np.exp(-0.05 * z)
+    ratio = np.clip(ratio, 0.05, 0.85)
+    true_income = np.maximum(np.round(emi / ratio, -2), MIN_INCOME)
     emi_ratio = emi / true_income
+    miss_p = np.where(emp == "agriculturist", cfg["missing"]["income_agriculturist"],
+                      cfg["missing"]["income_default"])
+    income_obs = np.where(rng.random(n) < miss_p, np.nan, true_income)
+    obligations = np.round(active_loans * true_income * rng.uniform(0.05, 0.12, n), -2)
+
+    customers = pd.DataFrame({
+        "customer_id": np.arange(1, n + 1), "date_of_birth": pd.to_datetime(dob),
+        "employment_type": emp, "business_category": business_category,
+        "monthly_income": income_obs, "business_vintage_yrs": vintage,
+        "home_state": home_state, "created_date": pd.to_datetime(created),
+    })
 
     # ---- hidden risk score w (drives later repayment behaviour). Documented in docs.
     heavy_burden_volatile = (emi_ratio > 0.45) & np.isin(emp, ["transport_operator", "agriculturist"])
     risk_w = (
         0.9 * (-z) + 0.6 * eps                           # unobservable traits
-        + 5.0 * np.maximum(emi_ratio - 0.30, 0)           # EMI burden hinge
+        + 4.0 * np.maximum(emi_ratio - 0.30, 0)           # EMI burden hinge
         + 3.0 * np.maximum(ltv - 0.80, 0)                 # high leverage
         + 0.30 * prev_del + 0.50 * (prev_def > 0)
         + vspec("risk") + np.array([EMPLOYMENT_RISK[e] for e in emp])

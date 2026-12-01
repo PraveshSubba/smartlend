@@ -1,0 +1,31 @@
+2026-12-01 10:57:26,729 INFO population built: 50000 applications, 70.0% approved
+2026-12-01 10:57:34,519 INFO calibrated base_logit = -4.445
+2026-12-01 10:57:38,877 INFO wrote branches                      44 rows
+2026-12-01 10:57:39,183 INFO wrote customers                  50000 rows
+2026-12-01 10:57:39,373 INFO wrote vehicles                   50000 rows
+2026-12-01 10:57:39,768 INFO wrote loan_applications          50000 rows
+2026-12-01 10:57:39,944 INFO wrote credit_assessments         50000 rows
+2026-12-01 10:57:40,335 INFO wrote loans                      35000 rows
+2026-12-01 10:57:48,805 INFO wrote repayment_schedules      1378260 rows
+2026-12-01 10:57:51,812 INFO wrote repayments                793273 rows
+2026-12-01 10:57:55,385 INFO wrote loan_status_history       842448 rows
+2026-12-01 10:57:55,896 INFO 12m default rate, approved & full window : 7.00%
+2026-12-01 10:57:55,897 INFO 12m default rate, REJECTED (counterfactual): 16.73%
+2026-12-01 10:57:55,918 INFO default rate by vehicle category:
+                          mean  size
+cat                                 
+bus                     0.1008   774
+construction_equipment  0.0970  1422
+heavy_commercial        0.0961  3829
+light_commercial        0.0884  5192
+passenger_car           0.0347  6994
+suv_muv                 0.0403  5883
+three_wheeler           0.0902  1984
+tractor                 0.1180  2584
+2026-12-01 10:57:55,933 INFO loan status mix:
+loan_status
+active         22876
+closed          8992
+written_off     3132
+Name: count, dtype: int64
+2026-12-01 10:57:55,934 INFO done in 30s

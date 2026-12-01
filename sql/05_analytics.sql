@@ -131,9 +131,13 @@ SELECT from_bucket, next_state, COUNT(*) AS n,
 FROM t GROUP BY from_bucket, next_state ORDER BY from_bucket, next_state;
 
 -- Q10. Monthly disbursement with running total
-SELECT DATE_TRUNC('month', disbursement_date)::date AS month,
-       COUNT(*) AS loans,
-       ROUND(SUM(principal_amount) / 10000000.0, 2) AS disbursed_cr,
-       ROUND(SUM(SUM(principal_amount) / 10000000.0)
-             OVER (ORDER BY DATE_TRUNC('month', disbursement_date)), 2) AS cumulative_cr
-FROM lending.loans GROUP BY 1 ORDER BY 1;
+WITH m AS (
+    SELECT DATE_TRUNC('month', disbursement_date)::date AS month,
+           COUNT(*) AS loans,
+           SUM(principal_amount) / 10000000.0 AS disbursed_cr
+    FROM lending.loans
+    GROUP BY 1
+)
+SELECT month, loans, ROUND(disbursed_cr, 2) AS disbursed_cr,
+       ROUND(SUM(disbursed_cr) OVER (ORDER BY month), 2) AS cumulative_cr
+FROM m ORDER BY month;

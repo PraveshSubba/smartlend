@@ -1,0 +1,29 @@
+                  check_name                   | violations 
+-----------------------------------------------+------------
+ loan principal exceeds vehicle value          |          0
+ payment before disbursement                   |          0
+ payment after data cutoff                     |          0
+ outstanding principal exceeds loan principal  |          0
+ status / closure_date inconsistent            |          0
+ loan status differs from latest history row   |          0
+ approved application without loan             |          0
+ rejected application with a loan              |          0
+ schedule rows <> tenure                       |          0
+ schedule EMI differs from loan EMI            |          0
+ dpd / bucket mismatch                         |          0
+ duplicate customers (same dob, state, income) |          1
+(12 rows)
+
+                  metric                   | value 
+-------------------------------------------+-------
+ income missing %                          |  4.55
+ business vintage missing % (non-salaried) |  2.92
+ bureau score missing % (new to credit)    |  8.94
+ loans with EMI > observed monthly income  |     0
+(4 rows)
+
+ loans_full_window | default_rate_pct 
+-------------------+------------------
+             28662 |             7.00
+(1 row)
+

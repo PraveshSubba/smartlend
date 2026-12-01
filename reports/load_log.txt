@@ -1,0 +1,9 @@
+2026-12-01 10:58:08,938 INFO loaded branches                      44 rows
+2026-12-01 10:58:09,998 INFO loaded customers                  50000 rows
+2026-12-01 10:58:10,644 INFO loaded vehicles                   50000 rows
+2026-12-01 10:58:14,406 INFO loaded loan_applications          50000 rows
+2026-12-01 10:58:15,975 INFO loaded credit_assessments         50000 rows
+2026-12-01 10:58:17,120 INFO loaded loans                      35000 rows
+2026-12-01 10:58:53,867 INFO loaded repayment_schedules      1378260 rows
+2026-12-01 10:59:29,348 INFO loaded repayments                793273 rows
+2026-12-01 10:59:53,211 INFO loaded loan_status_history       842448 rows

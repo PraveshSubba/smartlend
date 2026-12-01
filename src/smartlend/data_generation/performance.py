@@ -74,7 +74,7 @@ def simulate(book: pd.DataFrame, base_logit: float, macro: np.ndarray, rng: np.r
         # on-time payers (may also catch up old arrears)
         ontime = active & ~late
         pay_num[ontime, k] = due_k[ontime]
-        p_catch = expit(0.5 - 0.9 * w - 0.6 * arrears)
+        p_catch = expit(1.0 - 0.9 * w - 0.5 * arrears)
         catch = ontime & (arrears > 0) & (rng.random(n) < p_catch)
         rows = np.flatnonzero(catch)
         if rows.size:
@@ -84,9 +84,9 @@ def simulate(book: pd.DataFrame, base_logit: float, macro: np.ndarray, rng: np.r
             first_missed[rows] = -1
 
         # late payers: pay late (cure) or miss the instalment
-        p_cure = expit(1.2 - 0.8 * w - 0.5 * arrears)
+        p_cure = expit(1.6 - 0.8 * w - 0.4 * arrears)
         cured = late & (rng.random(n) < p_cure)
-        delay = np.clip(np.rint(rng.lognormal(np.log(12), 0.8, n)), 1, 75).astype(np.int32)
+        delay = np.clip(np.rint(rng.lognormal(np.log(18), 0.9, n)), 1, 75).astype(np.int32)
         pay_num[cured, k] = due_k[cured] + delay[cured]
         missed = late & ~cured
         first_missed[missed & (first_missed == -1)] = k

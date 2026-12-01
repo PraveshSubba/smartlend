@@ -30,6 +30,17 @@ Defaults come from a stochastic multi-step process, not a formula on features. T
 Rejected applicants are simulated too, kept in `data/synthetic/_simulation_truth.csv`
 (not loaded to PostgreSQL) to measure selection bias in Phase 11.
 
+## Affordability and income
+Income is derived, not drawn independently: planned EMI / income ~ Beta (employment-specific mean,
+kappa 16.4), lightly shifted by discipline z; income = EMI / ratio (floor Rs 10,000).
+This keeps income consistent with vehicle price and keeps EMI <= income. Income is then masked as
+missing for ~4-8% of customers. Limitation: real income and loan size are jointly decided by
+underwriting rules we do not know.
+
+## Roll dynamics
+Month-end DPD is staircase-like: a missed instalment ages ~30 days per month unless cured or caught up.
+Cure and catch-up parameters were raised after the first run (1-30 -> 31-60 roll was 80%).
+
 ## Known limitations
 - Effect sizes are our assumptions; learned relationships reflect them, not real borrowers.
 - Full-EMI payments only; no partial payments, restructuring or repossession timing.
