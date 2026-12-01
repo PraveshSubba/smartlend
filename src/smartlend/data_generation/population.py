@@ -151,7 +151,7 @@ def build_population(cfg: dict, rng: np.random.Generator) -> dict:
     # ---- approval (officer sees true documents; noisy, calibrated to target rate)
     score_a = (0.012 * (bureau_filled - 650) - 4.0 * np.maximum(emi_ratio - 0.35, 0)
                - 3.0 * np.maximum(ltv - 0.85, 0) - 0.8 * (prev_def > 0) - 0.25 * prev_del
-               - 0.5 * ntc + rng.normal(0, 0.6, n))
+               - 0.5 * ntc + rng.normal(0, 1.2, n))
     u = rng.random(n)
     c0 = bisect_intercept(lambda c: float((u < expit(c + score_a)).mean()), cfg["approval_target_rate"])
     approved = u < expit(c0 + score_a)
