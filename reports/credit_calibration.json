@@ -1,0 +1,74 @@
+{
+  "choice": {
+    "logreg": {
+      "method": "none",
+      "table": [
+        {
+          "method": "none",
+          "brier": 0.04882,
+          "log_loss": 0.17246,
+          "ece": 0.00582,
+          "cal_slope": 1.01607,
+          "cal_intercept": -0.03103,
+          "mean_pred": 0.07
+        },
+        {
+          "method": "platt",
+          "brier": 0.04893,
+          "log_loss": 0.1728,
+          "ece": 0.00516,
+          "cal_slope": 0.99431,
+          "cal_intercept": -0.01098,
+          "mean_pred": 0.06709
+        },
+        {
+          "method": "isotonic",
+          "brier": 0.04923,
+          "log_loss": 0.17697,
+          "ece": 0.00511,
+          "cal_slope": 0.88811,
+          "cal_intercept": -0.20094,
+          "mean_pred": 0.06707
+        }
+      ]
+    },
+    "xgboost": {
+      "method": "none",
+      "table": [
+        {
+          "method": "none",
+          "brier": 0.04889,
+          "log_loss": 0.17258,
+          "ece": 0.00749,
+          "cal_slope": 0.93932,
+          "cal_intercept": -0.18311,
+          "mean_pred": 0.07093
+        },
+        {
+          "method": "platt",
+          "brier": 0.04881,
+          "log_loss": 0.17272,
+          "ece": 0.00538,
+          "cal_slope": 0.9933,
+          "cal_intercept": -0.01212,
+          "mean_pred": 0.06708
+        },
+        {
+          "method": "isotonic",
+          "brier": 0.04944,
+          "log_loss": 0.17736,
+          "ece": 0.00311,
+          "cal_slope": 0.89442,
+          "cal_intercept": -0.18625,
+          "mean_pred": 0.06705
+        }
+      ]
+    }
+  },
+  "ead": 868348.2446415373,
+  "t_medium": 0.028790292551717243,
+  "t_high_cost": 0.115161170206869,
+  "t_high_capacity": 0.1295582133838842,
+  "t_high": 0.1295582133838842,
+  "binding": "capacity"
+}

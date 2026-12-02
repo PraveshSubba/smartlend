@@ -9,4 +9,4 @@ data/synthetic/
 models/*.pkl
 models/*.joblib
 *.egg-info/
-reports/*.txt
+reports/*.txtreports/.test_evaluated

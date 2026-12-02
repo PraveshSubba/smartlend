@@ -1,0 +1,14 @@
+2026-12-02 14:18:02,901 INFO features (19): ['age_at_application', 'business_vintage_yrs', 'bureau_score', 'active_loans_count', 'previous_defaults_count', 'previous_delinquency_count', 'log_monthly_income', 'log_principal', 'log_vehicle_value', 'vehicle_age', 'tenure_months', 'ltv', 'emi_to_income', 'dti', 'is_new_to_credit', 'has_prior_default', 'has_prior_delinquency', 'employment_type', 'vehicle_category']
+2026-12-02 14:18:02,904 INFO train n= 16236  defaults= 1165  rate= 7.18%  2021-01-06 -> 2022-12-31
+2026-12-02 14:18:02,905 INFO valid n=  6172  defaults=  414  rate= 6.71%  2023-01-01 -> 2023-09-30
+2026-12-02 14:18:02,906 INFO test  n=  6254  defaults=  428  rate= 6.84%  2023-10-01 -> 2024-06-30
+2026-12-02 14:18:02,923 INFO leakage audit passed
+2026-12-02 14:18:02,934 INFO train missingness (% of rows):
+business_vintage_yrs    31.17
+bureau_score             6.98
+log_monthly_income       4.69
+emi_to_income            4.69
+dti                      4.69
+2026-12-02 14:18:03,338 INFO preprocessed shapes: train (16236, 35), valid (6172, 35), test (6254, 35)
+2026-12-02 14:18:03,338 INFO output columns: ['age_at_application', 'business_vintage_yrs', 'bureau_score', 'active_loans_count', 'previous_defaults_count', 'previous_delinquency_count', 'log_monthly_income', 'log_principal', 'log_vehicle_value', 'vehicle_age', 'tenure_months', 'ltv', 'emi_to_income', 'dti', 'is_new_to_credit', 'has_prior_default', 'has_prior_delinquency', 'missingindicator_business_vintage_yrs', 'missingindicator_bureau_score', 'missingindicator_log_monthly_income', 'missingindicator_emi_to_income', 'missingindicator_dti', 'employment_type_agriculturist', 'employment_type_salaried', 'employment_type_self_employed_business', 'employment_type_self_employed_professional', 'employment_type_transport_operator', 'vehicle_category_bus', 'vehicle_category_construction_equipment', 'vehicle_category_heavy_commercial', 'vehicle_category_light_commercial', 'vehicle_category_passenger_car', 'vehicle_category_suv_muv', 'vehicle_category_three_wheeler', 'vehicle_category_tractor']
+2026-12-02 14:18:03,578 INFO saved datasets to C:\Users\Pravesh Subba\Desktop\smartlend\data\processed

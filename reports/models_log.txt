@@ -1,0 +1,72 @@
+2026-12-02 14:18:33,866 INFO core features: 19 | train 16236 | valid 6172 (414 defaults)
+2026-12-02 14:18:37,165 INFO decision_tree grid (validation):
+ max_depth  min_samples_leaf  roc_auc  pr_auc     ks  brier  log_loss  recall_top_10pct  lift_top_10pct
+         3                30   0.7990  0.2821 0.5254 0.0528    0.1958            0.4903          4.9050
+         3               100   0.7990  0.2821 0.5254 0.0528    0.1958            0.4903          4.9050
+         4                30   0.8437  0.3069 0.5325 0.0526    0.1878            0.4976          4.9775
+         4               100   0.8437  0.3049 0.5325 0.0525    0.1876            0.4976          4.9775
+         5                30   0.8534  0.3234 0.5456 0.0532    0.1936            0.5072          5.0741
+         5               100   0.8516  0.3190 0.5355 0.0527    0.1870            0.5072          5.0741
+         6                30   0.8509  0.3261 0.5287 0.0535    0.1971            0.4807          4.8083
+         6               100   0.8531  0.3227 0.5332 0.0527    0.1910            0.4952          4.9533
+2026-12-02 14:18:37,544 INFO decision_tree selected: {'max_depth': 6, 'min_samples_leaf': 30}
+2026-12-02 14:18:55,860 INFO random_forest grid (validation):
+ min_samples_leaf max_features  roc_auc  pr_auc     ks  brier  log_loss  recall_top_10pct  lift_top_10pct
+               10         sqrt   0.8682  0.4038 0.5864 0.0499    0.1791            0.5314          5.3157
+               10          0.5   0.8719  0.4008 0.5846 0.0499    0.1775            0.5266          5.2674
+               30         sqrt   0.8701  0.4041 0.5893 0.0504    0.1805            0.5314          5.3157
+               30          0.5   0.8759  0.4007 0.5888 0.0496    0.1757            0.5314          5.3157
+               60         sqrt   0.8680  0.3987 0.5883 0.0510    0.1831            0.5338          5.3399
+               60          0.5   0.8766  0.3952 0.5886 0.0498    0.1757            0.5362          5.3641
+2026-12-02 14:18:58,644 INFO random_forest selected: {'min_samples_leaf': 30, 'max_features': 'sqrt'}
+2026-12-02 14:19:11,698 INFO xgboost grid (validation):
+ max_depth  learning_rate  n_estimators  roc_auc  pr_auc     ks  brier  log_loss  recall_top_10pct  lift_top_10pct
+         2           0.05           200   0.8810  0.4164 0.5893 0.0488    0.1729            0.5386          5.3882
+         2           0.05           400   0.8816  0.4143 0.6019 0.0490    0.1729            0.5411          5.4124
+         2           0.10           200   0.8822  0.4165 0.6017 0.0489    0.1726            0.5362          5.3641
+         3           0.05           200   0.8810  0.4140 0.5926 0.0491    0.1732            0.5362          5.3641
+         3           0.05           400   0.8793  0.4091 0.5920 0.0495    0.1746            0.5338          5.3399
+         3           0.10           200   0.8780  0.3986 0.5922 0.0498    0.1758            0.5314          5.3157
+         4           0.05           200   0.8805  0.4027 0.6003 0.0495    0.1742            0.5386          5.3882
+         4           0.05           400   0.8775  0.3974 0.5859 0.0501    0.1765            0.5290          5.2916
+         4           0.10           200   0.8744  0.3812 0.5899 0.0509    0.1792            0.5338          5.3399
+2026-12-02 14:19:12,780 INFO xgboost selected: {'max_depth': 2, 'learning_rate': 0.1, 'n_estimators': 200}
+2026-12-02 14:19:12,787 INFO model comparison (validation):
+                  logreg  decision_tree  random_forest  xgboost
+roc_auc           0.8830         0.8509         0.8701   0.8822
+pr_auc            0.4232         0.3261         0.4041   0.4165
+ks                0.6101         0.5287         0.5893   0.6017
+brier             0.0488         0.0535         0.0504   0.0489
+log_loss          0.1725         0.1971         0.1805   0.1726
+recall_top_10pct  0.5338         0.4807         0.5314   0.5362
+lift_top_10pct    5.3399         4.8083         5.3157   5.3641
+2026-12-02 14:19:49,678 INFO paired bootstrap, 95% interval of (model - logreg):
+model_vs_logreg  metric    diff  ci_low  ci_high
+  decision_tree roc_auc -0.0321 -0.0447  -0.0218
+  decision_tree  pr_auc -0.0971 -0.1267  -0.0670
+  random_forest roc_auc -0.0129 -0.0202  -0.0060
+  random_forest  pr_auc -0.0191 -0.0388   0.0018
+        xgboost roc_auc -0.0008 -0.0055   0.0040
+        xgboost  pr_auc -0.0067 -0.0216   0.0084
+2026-12-02 14:19:53,819 INFO feature-group ablation (validation):
+              features   model  roc_auc  pr_auc  brier
+                  core  logreg   0.8830  0.4232 0.0488
+                  core xgboost   0.8822  0.4165 0.0489
+          core+pricing  logreg   0.8829  0.4235 0.0488
+          core+pricing xgboost   0.8821  0.4178 0.0489
+        core+geography  logreg   0.8842  0.4222 0.0488
+        core+geography xgboost   0.8844  0.4183 0.0488
+core+pricing+geography  logreg   0.8839  0.4223 0.0487
+core+pricing+geography xgboost   0.8826  0.4201 0.0489
+2026-12-02 14:19:53,858 INFO XGBoost gain importance (top 10; SHAP later):
+bureau_score                          0.2135
+previous_delinquency_count            0.1327
+employment_type_salaried              0.0841
+emi_to_income                         0.0795
+employment_type_transport_operator    0.0467
+vehicle_category_passenger_car        0.0396
+vehicle_category_heavy_commercial     0.0344
+vehicle_category_suv_muv              0.0328
+has_prior_delinquency                 0.0294
+previous_defaults_count               0.0277
+2026-12-02 14:19:54,160 INFO saved candidates, comparison, ablation, best params

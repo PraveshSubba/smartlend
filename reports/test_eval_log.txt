@@ -1,0 +1,52 @@
+2026-12-02 14:39:39,503 INFO TEST n=6254 defaults=428 prevalence=0.0684 period 2023-10-01 -> 2024-06-30
+2026-12-02 14:39:40,707 INFO test metrics (prevalence 0.0684):
+                  logreg_raw  logreg_calibrated  xgboost_raw  xgboost_calibrated
+roc_auc               0.8726             0.8726       0.8728              0.8728
+gini                  0.7452             0.7452       0.7457              0.7457
+pr_auc                0.4358             0.4358       0.4208              0.4208
+ks                    0.5773             0.5773       0.5632              0.5632
+brier                 0.0496             0.0496       0.0504              0.0504
+brier_skill           0.2217             0.2217       0.2095              0.2095
+log_loss              0.1772             0.1772       0.1787              0.1787
+ece                   0.0070             0.0070       0.0098              0.0098
+cal_slope             0.9685             0.9685       0.8936              0.8936
+mean_pred             0.0711             0.0711       0.0710              0.0710
+recall_top_10pct      0.5187             0.5187       0.5350              0.5350
+lift_top_10pct        5.1902             5.1902       5.3539              5.3539
+2026-12-02 14:39:58,184 INFO champion logreg 95% intervals: {'roc_auc': {'estimate': 0.8726, 'ci_low': 0.8568, 'ci_high': 0.8871}, 'pr_auc': {'estimate': 0.4358, 'ci_low': 0.3838, 'ci_high': 0.4828}}
+2026-12-02 14:39:58,184 INFO challenger - champion (paired bootstrap): {'roc_auc': {'diff': 0.0002, 'ci_low': -0.0051, 'ci_high': 0.0047}, 'pr_auc': {'diff': -0.015, 'ci_low': -0.0299, 'ci_high': 0.0014}}
+2026-12-02 14:39:58,184 INFO threshold 0.5 (accuracy trap): {'threshold': 0.5, 'tp': 92, 'fp': 47, 'fn': 336, 'tn': 5779, 'accuracy': 0.9388, 'precision': 0.6619, 'recall': 0.215, 'specificity': 0.9919, 'f1': 0.3245}
+2026-12-02 14:39:58,247 INFO deciles, calibrated logreg (1 = riskiest):
+ decile   n  defaults  observed_rate  mean_predicted  cum_recall
+      1 626       222         0.3546          0.3873      0.5187
+      2 625        84         0.1344          0.1286      0.7150
+      3 625        43         0.0688          0.0730      0.8154
+      4 626        34         0.0543          0.0459      0.8949
+      5 625        25         0.0400          0.0305      0.9533
+      6 625        11         0.0176          0.0195      0.9790
+      7 626         6         0.0096          0.0125      0.9930
+      8 625         3         0.0048          0.0076      1.0000
+      9 625         0         0.0000          0.0041      1.0000
+     10 626         0         0.0000          0.0015      1.0000
+2026-12-02 14:39:58,284 INFO RISK BANDS on test (thresholds medium=0.0288, high=0.1296, from policy, not fitted on test):
+  band    n  share  defaults  observed_rate  ci_low  ci_high  mean_pd  share_of_all_defaults
+   low 3369 0.5387        28         0.0083  0.0058   0.0120   0.0103                 0.0654
+medium 1986 0.3176       127         0.0639  0.0540   0.0756   0.0633                 0.2967
+  high  899 0.1437       273         0.3037  0.2745   0.3345   0.3160                 0.6379
+2026-12-02 14:39:58,288 INFO high-band share 0.144 vs review capacity 0.150 -> within capacity
+2026-12-02 14:39:58,288 INFO monotone observed rates across bands: True
+2026-12-02 14:39:58,401 INFO segment performance (segments with >= 10 defaults):
+                                   segment    n  defaults    auc  mean_pd  observed
+   vehicle_category=construction_equipment  304        30 0.8453   0.0820    0.0987
+         vehicle_category=heavy_commercial  874        78 0.8382   0.1093    0.0892
+         vehicle_category=light_commercial 1106        98 0.8598   0.0944    0.0886
+            vehicle_category=passenger_car 1524        51 0.9047   0.0352    0.0335
+                  vehicle_category=suv_muv 1272        60 0.8738   0.0409    0.0472
+            vehicle_category=three_wheeler  425        38 0.9027   0.0781    0.0894
+                  vehicle_category=tractor  584        64 0.8195   0.1149    0.1096
+             employment_type=agriculturist  722        81 0.8379   0.1191    0.1122
+                  employment_type=salaried 1871        71 0.9008   0.0362    0.0379
+    employment_type=self_employed_business 1533        97 0.8661   0.0608    0.0633
+employment_type=self_employed_professional  433        13 0.8192   0.0383    0.0300
+        employment_type=transport_operator 1695       166 0.8546   0.1068    0.0979
+2026-12-02 14:39:58,787 INFO done; test flag written

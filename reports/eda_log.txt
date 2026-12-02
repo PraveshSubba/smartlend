@@ -1,0 +1,48 @@
+2026-12-02 08:56:49,365 INFO labelled loans = 28662, default rate = 7.00%
+2026-12-02 08:56:51,452 INFO association with default (ranked by Cramer's V):
+        variable  levels       chi2  dof  p_value  cramers_v
+     bureau_band       5 3401.75519    4  0.00000    0.34451
+        emi_band       5 1125.76565    4  0.00000    0.19818
+ employment_type       5  428.52864    4  0.00000    0.12227
+vehicle_category       8  411.59850    7  0.00000    0.11983
+vehicle_age_band       4   66.29626    3  0.00000    0.04809
+          region       5   37.73099    4  0.00000    0.03628
+      cohort_qtr      14   20.67625   13  0.07958    0.02686
+        ltv_band       4   10.83037    3  0.01268    0.01944
+     tenure_band       5    8.46871    4  0.07584    0.01719
+2026-12-02 08:56:51,778 INFO logit pseudo R2 = 0.314, n = 28662
+2026-12-02 08:56:51,786 INFO adjusted odds ratios:
+                                                                           odds_ratio  or_ci_low  or_ci_high  p_value
+Intercept                                                                      0.0110     0.0091      0.0133   0.0000
+C(employment_type, Treatment('salaried'))[T.agriculturist]                     0.9914     0.6630      1.4825   0.9663
+C(employment_type, Treatment('salaried'))[T.self_employed_business]            1.0429     0.8392      1.2960   0.7050
+C(employment_type, Treatment('salaried'))[T.self_employed_professional]        0.9529     0.6958      1.3051   0.7637
+C(employment_type, Treatment('salaried'))[T.transport_operator]                1.5546     1.1927      2.0264   0.0011
+C(vehicle_category, Treatment('passenger_car'))[T.bus]                         1.4933     1.0199      2.1864   0.0393
+C(vehicle_category, Treatment('passenger_car'))[T.construction_equipment]      2.6406     1.9660      3.5467   0.0000
+C(vehicle_category, Treatment('passenger_car'))[T.heavy_commercial]            1.6520     1.2554      2.1739   0.0003
+C(vehicle_category, Treatment('passenger_car'))[T.light_commercial]            1.5344     1.1783      1.9982   0.0015
+C(vehicle_category, Treatment('passenger_car'))[T.suv_muv]                     1.1289     0.9192      1.3865   0.2475
+C(vehicle_category, Treatment('passenger_car'))[T.three_wheeler]               1.9580     1.4469      2.6496   0.0000
+C(vehicle_category, Treatment('passenger_car'))[T.tractor]                     2.1547     1.4100      3.2927   0.0004
+C(region, Treatment('South'))[T.Central]                                       1.3767     1.0704      1.7706   0.0128
+C(region, Treatment('South'))[T.East]                                          1.2920     1.0423      1.6015   0.0194
+C(region, Treatment('South'))[T.North]                                         1.6162     1.3991      1.8671   0.0000
+C(region, Treatment('South'))[T.West]                                          1.1935     1.0343      1.3770   0.0154
+bureau_score_f_z                                                               0.2806     0.2615      0.3010   0.0000
+bureau_missing                                                                 3.1384     2.5579      3.8506   0.0000
+emi_to_income_f_z                                                              1.8652     1.7669      1.9689   0.0000
+income_missing                                                                 1.2057     0.9392      1.5478   0.1422
+ltv_z                                                                          1.0467     0.9910      1.1055   0.1018
+tenure_years_z                                                                 1.0160     0.9612      1.0738   0.5752
+vehicle_age_z                                                                  1.2538     1.1909      1.3200   0.0000
+previous_delinquency_count_z                                                   1.6044     1.5375      1.6742   0.0000
+prev_default_flag                                                              3.0602     2.3390      4.0037   0.0000
+2026-12-02 08:56:51,825 INFO branches: 44 tested, 5 with raw p<0.05, 1 significant after FDR
+2026-12-02 08:56:51,842 INFO CLT demo (monthly income):
+  n  std_of_means  theoretical_se  skew_of_means
+  5     65348.331       60682.137          2.993
+ 30     24696.465       24773.379          1.068
+100     13697.657       13568.938          0.561
+500      6283.465        6068.214          0.292
+2026-12-02 08:56:51,842 INFO outputs written to C:\Users\Pravesh Subba\Desktop\smartlend\reports\eda and C:\Users\Pravesh Subba\Desktop\smartlend\reports\figures
