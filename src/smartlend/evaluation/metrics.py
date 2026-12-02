@@ -86,3 +86,18 @@ def paired_bootstrap_diff(y_true, p_a, p_b, metric: str = "roc_auc", n_boot: int
     return {"diff": float(fn(y, a) - fn(y, b)),
             "ci_low": float(np.quantile(diffs, alpha / 2)),
             "ci_high": float(np.quantile(diffs, 1 - alpha / 2))}
+
+def bootstrap_metric_ci(y_true, y_score, metric: str = "roc_auc", n_boot: int = 500,
+                        seed: int = 42, alpha: float = 0.05) -> dict:
+    """Bootstrap percentile interval for a single metric."""
+    y, s = np.asarray(y_true), np.asarray(y_score)
+    fn = {"roc_auc": roc_auc_score, "pr_auc": average_precision_score}[metric]
+    rng = np.random.default_rng(seed)
+    vals = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, len(y), len(y))
+        if y[idx].min() == y[idx].max():
+            continue
+        vals.append(fn(y[idx], s[idx]))
+    return {"estimate": float(fn(y, s)), "ci_low": float(np.quantile(vals, alpha / 2)),
+            "ci_high": float(np.quantile(vals, 1 - alpha / 2))}

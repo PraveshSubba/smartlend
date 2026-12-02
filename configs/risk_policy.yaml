@@ -1,0 +1,21 @@
+# ALL FIGURES ARE SIMULATION ASSUMPTIONS
+version: 1
+champion: logreg
+challenger: xgboost
+
+lgd: 0.40                          # loss given default, simplified constant
+standard_verification:             # medium band action
+  cost_inr: 1000
+  effectiveness: 0.10              # share of expected loss avoided (stricter terms, rejections)
+enhanced_review:                   # high band action
+  cost_inr: 10000
+  effectiveness: 0.25
+review_capacity_share_max: 0.15    # senior review team can handle this share of applications
+
+actions:
+  low: "Standard processing"
+  medium: "Additional verification: income, obligations, bureau re-check"
+  high: "Senior credit review; consider lower LTV, shorter tenure or additional security"
+
+sensitivity:
+  cost_multipliers: [0.5, 1.0, 2.0]
