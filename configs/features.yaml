@@ -1,0 +1,59 @@
+target: defaulted_12m
+time_column: disbursement_date
+id_columns: [loan_id, application_id]
+
+split:
+  train_end: "2022-12-31"
+  valid_end: "2023-09-30"        # test = every later disbursement with a full 12m window
+  purge_months: 0                # >0 shifts split boundaries to mimic label maturity delay
+
+feature_groups:
+  core:
+    enabled: true
+    numeric:
+      - age_at_application
+      - business_vintage_yrs
+      - bureau_score
+      - active_loans_count
+      - previous_defaults_count
+      - previous_delinquency_count
+      - log_monthly_income
+      - log_principal
+      - log_vehicle_value
+      - vehicle_age
+      - tenure_months
+      - ltv
+      - emi_to_income           # embeds quoted rate; see ablation in Phase 10
+      - dti
+      - is_new_to_credit
+      - has_prior_default
+      - has_prior_delinquency
+    categorical: [employment_type, vehicle_category]
+  geography:
+    enabled: false              # proxy-variable risk; flip for ablation (Phase 12)
+    numeric: []
+    categorical: [region]
+  pricing:
+    enabled: false              # risk-priced; flip for ablation (Phase 10)
+    numeric: [interest_rate_pct]
+    categorical: []
+
+# Never usable as model features (checked by the leakage audit). Reason documents the decision.
+excluded:
+  defaulted_12m: target
+  loan_id: identifier
+  application_id: identifier
+  disbursement_date: time key (split only; calendar time would encode the macro regime)
+  application_date: time key
+  emi_amount: depends on quoted rate and absolute size; ratios used instead
+  monthly_income: replaced by log_monthly_income
+  principal_amount: replaced by log_principal
+  vehicle_value: replaced by log_vehicle_value
+  down_payment: perfectly collinear with ltv (down = value - principal)
+  existing_monthly_obligations: captured by dti and active_loans_count
+  is_new: duplicated by vehicle_age == 0
+  business_category: sparse; employment_type used
+  branch_id: high-cardinality location proxy
+  branch_name: high-cardinality location proxy
+  branch_state: location proxy
+  home_state: location proxy

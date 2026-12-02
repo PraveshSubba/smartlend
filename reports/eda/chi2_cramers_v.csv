@@ -1,0 +1,10 @@
+variable,levels,chi2,dof,p_value,cramers_v
+bureau_band,5,3401.75519,4,0.0,0.34451
+emi_band,5,1125.76565,4,0.0,0.19818
+employment_type,5,428.52864,4,0.0,0.12227
+vehicle_category,8,411.5985,7,0.0,0.11983
+vehicle_age_band,4,66.29626,3,0.0,0.04809
+region,5,37.73099,4,0.0,0.03628
+cohort_qtr,14,20.67625,13,0.07958,0.02686
+ltv_band,4,10.83037,3,0.01268,0.01944
+tenure_band,5,8.46871,4,0.07584,0.01719
