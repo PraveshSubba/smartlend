@@ -8,3 +8,5 @@ data/processed/
 data/synthetic/
 models/*.pkl
 models/*.joblib
+*.egg-info/
+reports/*.txt

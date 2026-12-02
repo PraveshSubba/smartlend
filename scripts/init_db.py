@@ -35,7 +35,7 @@ def main() -> None:
     args = parser.parse_args()
 
     engine = get_engine()
-    files = (["00_reset.sql"] if args.reset else []) + ["01_schema.sql", "03_views.sql"]
+    files = (["00_reset.sql"] if args.reset else []) + ["01_schema.sql", "03_views.sql", "06_credit_risk_base.sql"]
     for name in files:
         run_sql_file(engine, SQL_DIR / name)
 
