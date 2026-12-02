@@ -4,8 +4,24 @@ import pytest
 from smartlend.evaluation.metrics import (
     capture_at_top, decile_table, evaluate_scores, ks_statistic, threshold_report,
 )
+from smartlend.evaluation.metrics import paired_bootstrap_diff
 
 
+def test_paired_bootstrap_identical_scores_centres_on_zero():
+    rng = np.random.default_rng(3)
+    y = (rng.random(2000) < 0.1).astype(int)
+    p = rng.random(2000)
+    r = paired_bootstrap_diff(y, p, p, "roc_auc", n_boot=100)
+    assert r["diff"] == 0 and r["ci_low"] <= 0 <= r["ci_high"]
+
+
+def test_paired_bootstrap_detects_better_scorer():
+    rng = np.random.default_rng(4)
+    y = (rng.random(3000) < 0.1).astype(int)
+    good = y * 0.4 + rng.random(3000) * 0.6
+    bad = rng.random(3000)
+    r = paired_bootstrap_diff(y, good, bad, "roc_auc", n_boot=200)
+    assert r["ci_low"] > 0
 def test_perfect_ranker():
     y = np.array([0] * 90 + [1] * 10)
     p = np.concatenate([np.linspace(0, 0.4, 90), np.linspace(0.6, 1, 10)])

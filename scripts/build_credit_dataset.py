@@ -61,7 +61,8 @@ def main() -> None:
     assert not x_train.isna().any().any() and not x_valid.isna().any().any() and not x_test.isna().any().any()
 
     OUT.mkdir(parents=True, exist_ok=True)
-    keep = cfg["id_columns"] + [time_col, target] + features
+    all_cols = [c for g in cfg["feature_groups"].values() for c in g["numeric"] + g["categorical"]]
+    keep = cfg["id_columns"] + [time_col, target] + list(dict.fromkeys(all_cols))
     for name, part in (("train", train), ("valid", valid), ("test", test)):
         part[keep].to_parquet(OUT / f"credit_risk_{name}.parquet", index=False)
     log.info("saved datasets to %s", OUT)

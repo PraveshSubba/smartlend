@@ -6,7 +6,6 @@ import pandas as pd
 from scipy.stats import ks_2samp
 from sklearn.metrics import average_precision_score, brier_score_loss, log_loss, roc_auc_score
 
-
 def ks_statistic(y_true, y_score) -> float:
     """Max gap between the score distributions of defaulters and non-defaulters."""
     y, s = np.asarray(y_true), np.asarray(y_score)
@@ -70,3 +69,20 @@ def decile_table(y_true, y_score, n_bins: int = 10) -> pd.DataFrame:
                                  observed_rate=("y", "mean"), mean_predicted=("p", "mean")).reset_index()
     t["cum_recall"] = t["defaults"].cumsum() / t["defaults"].sum()
     return t
+
+def paired_bootstrap_diff(y_true, p_a, p_b, metric: str = "roc_auc", n_boot: int = 500,
+                          seed: int = 42, alpha: float = 0.05) -> dict:
+    """Paired bootstrap of metric(A) - metric(B) on the same loans (95% interval by default)."""
+    y, a, b = np.asarray(y_true), np.asarray(p_a), np.asarray(p_b)
+    fn = {"roc_auc": roc_auc_score, "pr_auc": average_precision_score}[metric]
+    rng = np.random.default_rng(seed)
+    n, diffs = len(y), []
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, n)
+        if y[idx].min() == y[idx].max():
+            continue
+        diffs.append(fn(y[idx], a[idx]) - fn(y[idx], b[idx]))
+    diffs = np.asarray(diffs)
+    return {"diff": float(fn(y, a) - fn(y, b)),
+            "ci_low": float(np.quantile(diffs, alpha / 2)),
+            "ci_high": float(np.quantile(diffs, 1 - alpha / 2))}
