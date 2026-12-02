@@ -52,8 +52,7 @@ def main() -> None:
     log.info("leakage audit passed")
 
     missing = train[features].isna().mean()
-    log.info("train missingness (% of rows):\n%s", (100 * missing[missing > 0]).round(2).to_string())
-
+    log.info("train missingness (%% of rows):\n%s", (100 * missing[missing > 0]).round(2).to_string())
     pre = build_preprocessor(numeric, categorical, scale=False).fit(train[features])
     x_train = pre.transform(train[features])
     x_valid, x_test = pre.transform(valid[features]), pre.transform(test[features])
