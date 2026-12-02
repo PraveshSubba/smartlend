@@ -1,3 +1,4 @@
+cloudpickle==3.1.3
 colorama==0.4.6
 contourpy==1.4.0
 cycler==0.12.1
@@ -5,6 +6,7 @@ fonttools==4.69.1
 formulaic==1.2.2
 iniconfig==2.3.1
 interface_meta==2.0.1
+joblib==1.6.0
 kiwisolver==1.5.1
 matplotlib==3.11.2
 narwhals==2.30.0
@@ -16,17 +18,24 @@ pillow==13.0.0
 pluggy==1.7.0
 psycopg==3.3.9
 psycopg-binary==3.3.9
+pyarrow==26.0.1
 Pygments==2.21.0
 pyparsing==3.3.3
 pytest==9.2.0
 python-dateutil==4.0.0
 python-dotenv==1.2.4
 PyYAML==6.0.4
+scikit-learn==1.9.1
 scipy==1.18.1
 seaborn==0.13.2
--e git+https://github.com/PraveshSubba/smartlend.git@9b39cf541ef47d70560b2d71d0a81ddd05f18142#egg=smartlend
+shap==0.54.1
+slicer==0.0.8
+-e git+https://github.com/PraveshSubba/smartlend.git@2f0d66600f36b5e39d2a6da5aa719023631b90d8#egg=smartlend
 SQLAlchemy==2.1.9
 statsmodels==0.15.0
+threadpoolctl==3.8.0
+tqdm==4.70.1
 typing_extensions==4.16.0
 tzdata==2026.6
 wrapt==2.6.0.dev1
+xgboost==3.4.1
