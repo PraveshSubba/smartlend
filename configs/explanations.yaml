@@ -1,0 +1,21 @@
+# Display labels and formats for reason codes. ASCII only (Windows console/log safety).
+features:
+  age_at_application:           {label: "Age", fmt: int}
+  business_vintage_yrs:         {label: "Years in business", fmt: float1}
+  bureau_score:                 {label: "Credit bureau score", fmt: int}
+  active_loans_count:           {label: "Active loans", fmt: int}
+  previous_defaults_count:      {label: "Previous defaults", fmt: int}
+  previous_delinquency_count:   {label: "Previous delinquent episodes", fmt: int}
+  log_monthly_income:           {label: "Monthly income", fmt: log_inr}
+  log_principal:                {label: "Loan amount", fmt: log_inr}
+  log_vehicle_value:            {label: "Vehicle value", fmt: log_inr}
+  vehicle_age:                  {label: "Vehicle age (years)", fmt: int}
+  tenure_months:                {label: "Loan tenure (months)", fmt: int}
+  ltv:                          {label: "Loan-to-value", fmt: pct}
+  emi_to_income:                {label: "EMI-to-income ratio", fmt: pct}
+  dti:                          {label: "Debt-to-income ratio", fmt: pct}
+  is_new_to_credit:             {label: "No credit history (new to credit)", fmt: flag}
+  has_prior_default:            {label: "Has a prior default", fmt: flag}
+  has_prior_delinquency:        {label: "Has prior delinquency", fmt: flag}
+  employment_type:              {label: "Employment type", fmt: cat}
+  vehicle_category:             {label: "Vehicle category", fmt: cat}

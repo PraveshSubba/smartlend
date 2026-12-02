@@ -1,0 +1,79 @@
+{
+  "base_probability": 0.02492780133519375,
+  "probability": 0.059979949939341214,
+  "log_odds": -2.751890866190342,
+  "increases_risk": [
+    {
+      "feature": "bureau_score",
+      "label": "Credit bureau score",
+      "value": 670.0,
+      "display_value": "670",
+      "shap_log_odds": 0.9646593929708126
+    },
+    {
+      "feature": "vehicle_age",
+      "label": "Vehicle age (years)",
+      "value": 8,
+      "display_value": "8",
+      "shap_log_odds": 0.5273659655181483
+    },
+    {
+      "feature": "vehicle_category",
+      "label": "Vehicle category",
+      "value": "tractor",
+      "display_value": "tractor",
+      "shap_log_odds": 0.2821934033500312
+    },
+    {
+      "feature": "employment_type",
+      "label": "Employment type",
+      "value": "agriculturist",
+      "display_value": "agriculturist",
+      "shap_log_odds": 0.07390995519279603
+    },
+    {
+      "feature": "log_principal",
+      "label": "Loan amount",
+      "value": 11.957611286231675,
+      "display_value": "Rs 156,000",
+      "shap_log_odds": 0.042028584920109344
+    }
+  ],
+  "reduces_risk": [
+    {
+      "feature": "previous_delinquency_count",
+      "label": "Previous delinquent episodes",
+      "value": 0,
+      "display_value": "0",
+      "shap_log_odds": -0.27760581095390796
+    },
+    {
+      "feature": "emi_to_income",
+      "label": "EMI-to-income ratio",
+      "value": 0.2540948598130841,
+      "display_value": "25%",
+      "shap_log_odds": -0.2589720548499357
+    },
+    {
+      "feature": "log_monthly_income",
+      "label": "Monthly income",
+      "value": 9.971146201009942,
+      "display_value": "Rs 21,400",
+      "shap_log_odds": -0.1974638980667407
+    },
+    {
+      "feature": "business_vintage_yrs",
+      "label": "Years in business",
+      "value": 0.2,
+      "display_value": "0.2",
+      "shap_log_odds": -0.10207137385198863
+    },
+    {
+      "feature": "has_prior_delinquency",
+      "label": "Has prior delinquency",
+      "value": 0,
+      "display_value": "No",
+      "shap_log_odds": -0.05219935729186626
+    }
+  ]
+}
