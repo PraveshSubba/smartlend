@@ -22,9 +22,15 @@ calibration slope 0.97, ECE 0.007. XGBoost challenger: no significant difference
 Risk bands (cost break-even + 15% review capacity; thresholds 0.0288 / 0.1296):
 low 53.9% of loans, 0.83% observed default; medium 31.8%, 6.4%; high 14.4%, 30.4%.
 
-## Fairness and proxy checks (validation; see reports/fairness_by_group_valid.csv)
-Fill from the run: calibration ratio and high-band rates by region, age band, employment type;
-AUC change when age is removed; region proxy AUC.
+## Fairness and proxy checks (validation set; reports/fairness_by_group_valid.csv)
+- Calibration (observed/predicted): 0.84-1.29 across regions, 0.89-1.01 across age bands, 0.84-1.12 across employment
+  types; all intervals include 1 (25-217 defaults per group).
+- North (1.21) and Central (1.29) are under-predicted, in the direction of the regional effect in the simulator.
+  Region is excluded as a feature, so exclusion alone does not remove a group-level effect.
+- High-band flag rates: agriculturists 24% and transport operators 24% vs salaried 7% (false-positive rates 18-19%
+  vs 5%). Observed default rates differ (10.8%, 9.0% vs 3.4%). The policy output is deeper review, not rejection.
+- Age: removing it changes AUC and PR-AUC by 0.0000; recommended removal in v2.
+- Region proxy test: features predict region at AUC 0.503 (no information) on simulated data; not evidence for real data.
 
 ## Limitations
 - Simulated data: learned relationships reflect our assumptions, not real borrowers.

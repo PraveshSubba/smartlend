@@ -1,7 +1,7 @@
 # Display labels and formats for reason codes. ASCII only (Windows console/log safety).
 features:
   age_at_application:           {label: "Age", fmt: int}
-  business_vintage_yrs:         {label: "Years in business", fmt: float1}
+  business_vintage_yrs:         {label: "Years in business", fmt: float1, missing: "not applicable or not provided"}
   bureau_score:                 {label: "Credit bureau score", fmt: int}
   active_loans_count:           {label: "Active loans", fmt: int}
   previous_defaults_count:      {label: "Previous defaults", fmt: int}

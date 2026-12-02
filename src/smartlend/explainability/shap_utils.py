@@ -97,7 +97,8 @@ def explain_one(shap_row: pd.Series, raw_row: pd.Series, base_value: float, spec
         s = spec.get(feat, {"label": feat, "fmt": "str"})
         v = raw_row.get(feat) if feat in raw_row.index else None
         items.append({"feature": feat, "label": s["label"], "value": _py(v),
-                      "display_value": format_value(v, s["fmt"]), "shap_log_odds": float(sv)})
+                        "display_value": (s.get("missing", "not available") if (v is None or pd.isna(v))
+                        else format_value(v, s["fmt"])),"shap_log_odds": float(sv)})
     logit = base_value + float(shap_row.sum())
     pos = sorted((i for i in items if i["shap_log_odds"] > 0), key=lambda i: -i["shap_log_odds"])[:top_k]
     neg = sorted((i for i in items if i["shap_log_odds"] < 0), key=lambda i: i["shap_log_odds"])[:top_k]
@@ -106,7 +107,11 @@ def explain_one(shap_row: pd.Series, raw_row: pd.Series, base_value: float, spec
 
 
 def render_explanation(ex: dict) -> str:
-    lines = [f"PD {100 * ex['probability']:.1f}% (average applicant {100 * ex['base_probability']:.1f}%)"]
+    def pct(v: float) -> str:
+        return "<0.1%" if v < 0.001 else f"{100 * v:.1f}%"
+
+    lines = [f"PD {pct(ex['probability'])} (reference level {pct(ex['base_probability'])}: "
+             "sigmoid of the average log-odds, not the portfolio default rate)"]
     for tag, key in (("+", "increases_risk"), ("-", "reduces_risk")):
         for it in ex[key]:
             lines.append(f"  {tag} {it['label']}: {it['display_value']}  ({it['shap_log_odds']:+.2f} log-odds)")
