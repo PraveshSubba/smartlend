@@ -12,3 +12,4 @@ models/*.joblib
 reports/*.txtreports/.test_evaluated
 reports/.ew_test_evaluated
 reports/*.log
+.vscode/
