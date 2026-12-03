@@ -1,0 +1,16 @@
+2026-12-03 08:58:15,492 INFO built lending.ew_snapshots in 122s with {'dpd_threshold': 30, 'horizon_days': 60, 'eligible_dpd_max': 29}
+2026-12-03 08:58:20,432 INFO overall:
+     n     rate      first       last
+758315 0.029571 2021-01-31 2025-04-30
+2026-12-03 08:58:20,437 INFO by current DPD (checks that current accounts can also be positive):
+            dpd_now      n  positives   rate
+        0 (current) 742500      11081 0.0149
+1-29 (already late)  15815      11343 0.7172
+2026-12-03 08:58:20,438 INFO by calendar year:
+ year      n   rate
+ 2021  49479 0.0327
+ 2022 136872 0.0359
+ 2023 212482 0.0263
+ 2024 265692 0.0282
+ 2025  93790 0.0300
+2026-12-03 08:58:20,448 INFO duplicate (loan, month) rows: 0 (must be 0)

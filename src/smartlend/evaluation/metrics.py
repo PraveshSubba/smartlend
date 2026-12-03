@@ -23,18 +23,22 @@ def capture_at_top(y_true, y_score, frac: float) -> dict:
 
 
 def evaluate_scores(y_true, y_score, review_fracs=(0.05, 0.10, 0.20)) -> dict:
+    """Ranking metrics always; probability metrics (Brier, log-loss) only when scores lie in [0, 1]."""
     y, p = np.asarray(y_true), np.asarray(y_score)
     prevalence = float(y.mean())
-    brier = float(brier_score_loss(y, p))
     out = {
         "n": int(len(y)), "prevalence": prevalence,
         "roc_auc": float(roc_auc_score(y, p)),
         "pr_auc": float(average_precision_score(y, p)),
         "ks": ks_statistic(y, p),
-        "brier": brier,
-        "brier_skill": 1 - brier / (prevalence * (1 - prevalence)),   # vs constant-prevalence forecast
-        "log_loss": float(log_loss(y, np.clip(p, 1e-9, 1 - 1e-9))),
     }
+    if p.min() >= 0.0 and p.max() <= 1.0:
+        brier = float(brier_score_loss(y, p))
+        out["brier"] = brier
+        out["brier_skill"] = 1 - brier / (prevalence * (1 - prevalence))   # vs constant-prevalence forecast
+        out["log_loss"] = float(log_loss(y, np.clip(p, 1e-9, 1 - 1e-9)))
+    else:
+        out["brier"] = out["brier_skill"] = out["log_loss"] = float("nan")   # scores are not probabilities
     out["gini"] = 2 * out["roc_auc"] - 1
     for f in review_fracs:
         c = capture_at_top(y, p, f)
@@ -43,7 +47,6 @@ def evaluate_scores(y_true, y_score, review_fracs=(0.05, 0.10, 0.20)) -> dict:
         out[f"precision_top_{tag}"] = c["precision"]
         out[f"lift_top_{tag}"] = c["lift"]
     return out
-
 
 def threshold_report(y_true, y_score, threshold: float) -> dict:
     """Confusion-matrix metrics at one decision threshold."""

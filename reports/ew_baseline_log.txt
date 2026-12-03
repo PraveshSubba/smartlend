@@ -1,0 +1,51 @@
+2026-12-03 09:04:21,971 INFO train 358586 rows (rate 0.0311) | valid 128571 rows (rate 0.0262)
+Training EWS models:   0%|          | 0/9 [00:00<?, ?model/s]2026-12-03 09:04:28,443 INFO logreg[behaviour]: best C=0.01 (valid PR-AUC 0.4516)
+2026-12-03 09:04:40,736 INFO logreg[behaviour+account]: best C=0.01 (valid PR-AUC 0.4644)
+2026-12-03 09:04:53,065 INFO logreg[all]: best C=0.01 (valid PR-AUC 0.4967)
+Training EWS models:   0%|          | 0/9 [00:30<?, ?model/s]
+2026-12-03 09:04:53,073 INFO validation comparison (capacity metrics are pooled across months):
+                 rule_current_dpd  rule_max_dpd_3m  logreg[behaviour]  logreg[behaviour+account]  logreg[all]
+roc_auc                    0.7483           0.7482             0.7946                     0.8281       0.8778
+pr_auc                     0.4373           0.1600             0.4516                     0.4644       0.4967
+brier                         NaN              NaN             0.0167                     0.0167       0.0165
+ks                         0.4969           0.5028             0.5203                     0.5231       0.5870
+recall@2pct                0.4979           0.1896             0.4997                     0.4997       0.5045
+precision@2pct             0.6527           0.2485             0.6550                     0.6550       0.6612
+lift@2pct                 24.9002           9.4823            24.9892                    24.9892      25.2267
+recall@5pct                0.5208           0.5371             0.5463                     0.5540       0.5896
+precision@5pct             0.2730           0.2815             0.2864                     0.2904       0.3091
+lift@5pct                 10.4147          10.7411            10.9251                    11.0793      11.7915
+recall@10pct               0.5451           0.5608             0.6056                     0.6083       0.6632
+precision@10pct            0.1429           0.1470             0.1587                     0.1594       0.1738
+lift@10pct                 5.4511           5.6084             6.0564                     6.0831       6.6321
+2026-12-03 09:04:53,080 INFO top coefficients (standardised):
+                                feature    coef  odds_ratio_per_sd
+                           bureau_score -0.6383             0.5282
+                       n_unpaid_overdue  0.5455             1.7254
+                          emi_to_income  0.3603             1.4338
+         vehicle_category_passenger_car -0.3100             0.7334
+               vehicle_category_suv_muv -0.2440             0.7835
+             previous_delinquency_count  0.2430             1.2751
+                                    dpd  0.1806             1.1979
+      vehicle_category_heavy_commercial  0.1649             1.1793
+vehicle_category_construction_equipment  0.1612             1.1749
+          missingindicator_bureau_score  0.1442             1.1551
+         vehicle_category_three_wheeler  0.1426             1.1533
+                        max_days_late_6  0.1328             1.1420
+2026-12-03 09:04:53,193 INFO calibration by vintage_year (validation):
+                    n  positives    rate  mean_pred
+vintage_year                                       
+2021          28931.0      411.0  0.0142     0.0179
+2022          39371.0      950.0  0.0241     0.0251
+2023          46070.0     1577.0  0.0342     0.0336
+2024          14199.0      432.0  0.0304     0.0317
+2026-12-03 09:04:53,243 INFO calibration by region (validation):
+               n  positives    rate  mean_pred
+region                                        
+Central   5435.0      169.0  0.0311     0.0299
+East      8111.0      248.0  0.0306     0.0285
+North    18751.0      543.0  0.0290     0.0286
+South    72657.0     1827.0  0.0251     0.0271
+West     23617.0      583.0  0.0247     0.0255
+2026-12-03 09:04:53,243 INFO mean predicted 0.0273 vs observed 0.0262
+2026-12-03 09:04:53,261 INFO saved model and comparison

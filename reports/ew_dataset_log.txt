@@ -1,0 +1,15 @@
+2026-12-03 08:59:44,513 INFO features (23): ['dpd', 'dpd_lag1', 'dpd_lag2', 'dpd_lag3', 'dpd_change_1m', 'max_dpd_3m', 'max_dpd_6m', 'months_in_arrears_6m', 'months_30plus_to_date', 'late_share_6', 'avg_days_late_6', 'max_days_late_6', 'n_unpaid_overdue', 'ontime_ratio_all', 'has_instalment_history', 'loan_age_months', 'remaining_instalments', 'outstanding_ratio', 'tenure_months', 'bureau_score', 'previous_delinquency_count', 'emi_to_income', 'vehicle_category']
+2026-12-03 08:59:44,537 INFO train rows= 358586 loans= 23167 months=34 positives= 11165 rate=0.0311  2021-01-31 -> 2023-10-31
+2026-12-03 08:59:44,545 INFO valid rows= 128571 loans= 24392 months= 6 positives=  3370 rate=0.0262  2024-01-31 -> 2024-06-30
+2026-12-03 08:59:44,556 INFO test  rows= 208651 loans= 27774 months= 9 positives=  6251 rate=0.0300  2024-08-31 -> 2025-04-30
+2026-12-03 08:59:44,562 INFO leakage audit passed
+2026-12-03 08:59:44,608 INFO train missingness (% of rows):
+bureau_score     6.84
+emi_to_income    4.67
+2026-12-03 08:59:44,648 INFO train positive rate by current DPD bucket:
+     size    mean
+b                
+0  353913  0.0209
+1    2565  0.7392
+2    2108  0.8899
+2026-12-03 08:59:46,888 INFO saved datasets to C:\Users\Pravesh Subba\Desktop\smartlend\data\processed

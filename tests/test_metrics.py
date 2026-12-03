@@ -70,3 +70,9 @@ def test_decile_table_consistency():
 def test_ks_bounds():
     y = np.array([0, 0, 1, 1])
     assert 0 <= ks_statistic(y, np.array([0.1, 0.2, 0.3, 0.4])) <= 1
+
+
+def test_evaluate_scores_accepts_rule_scores_outside_unit_interval():
+    y = np.array([0, 0, 1, 1, 0, 1])
+    m = evaluate_scores(y, np.array([0, 3, 25, 29, 1, 10]))
+    assert m["roc_auc"] > 0.9 and np.isnan(m["brier"])
