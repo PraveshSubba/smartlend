@@ -1,0 +1,79 @@
+2026-12-03 09:28:20,734 INFO TEST rows=208651 loans=27774 positives=6251 rate=0.0300 | 2024-08-31 -> 2025-04-30 | champion=xgboost calibrator=none
+2026-12-03 09:28:23,899 INFO test metrics (AUC within groups: current = DPD 0 at snapshot, late = DPD 1-29):
+                  champion_xgboost  rule_current_dpd  rule_max_dpd_3m
+roc_auc                     0.8823            0.7481           0.7496
+pr_auc                      0.5239            0.4497           0.1654
+ks                          0.6002            0.4988           0.5062
+brier                       0.0183               NaN              NaN
+auc_current_only            0.7690            0.4964           0.5190
+auc_already_late            0.6992            0.6581           0.6523
+recall@2pct                 0.4812            0.4762           0.1505
+precision@2pct              0.7210            0.7136           0.2256
+recall@5pct                 0.5940            0.5191           0.5281
+precision@5pct              0.3559            0.3110           0.3164
+recall@10pct                0.6772            0.5404           0.5614
+precision@10pct             0.2029            0.1619           0.1682
+2026-12-03 09:30:15,440 INFO champion 95% intervals (bootstrap by loan): {'roc_auc': {'estimate': 0.8823, 'ci_low': 0.8782, 'ci_high': 0.8865}, 'pr_auc': {'estimate': 0.5239, 'ci_low': 0.5146, 'ci_high': 0.5356}}
+2026-12-03 09:30:15,441 INFO champion minus current-DPD rule (bootstrap by loan): {'roc_auc': {'estimate': 0.1341, 'ci_low': 0.1274, 'ci_high': 0.1405}, 'pr_auc': {'estimate': 0.0742, 'ci_low': 0.0684, 'ci_high': 0.0808}}
+2026-12-03 09:30:15,675 INFO calibration: mean predicted 0.0275 vs observed 0.0300 | slope 0.962 intercept 0.036 | ECE 0.0024
+2026-12-03 09:30:15,731 INFO reliability (equal-count bins):
+    n  mean_predicted  observed_rate
+20866          0.0014         0.0017
+20865          0.0027         0.0027
+20865          0.0037         0.0041
+20865          0.0049         0.0066
+20865          0.0064         0.0084
+20865          0.0086         0.0098
+20865          0.0115         0.0147
+20865          0.0159         0.0204
+20865          0.0244         0.0285
+20865          0.1959         0.2027
+2026-12-03 09:30:16,191 INFO TIERS (frozen policy; rank-based per month):
+  tier      n  share  positives  precision  share_of_all_positives  share_already_late  positives_that_were_current
+tier_1   4172   0.02       3008     0.7210                  0.4812              0.9957                            6
+tier_2   6261   0.03        705     0.1126                  0.1128              0.0537                          548
+tier_3  10433   0.05        520     0.0498                  0.0832              0.0000                          520
+  none 187785   0.90       2018     0.0107                  0.3228              0.0000                         2018
+2026-12-03 09:30:16,279 INFO month-by-month stability at 5% capacity:
+     month     n  positives  recall@5pct  precision@5pct
+2024-08-31 22518        613       0.6411          0.3490
+2024-09-30 22770        661       0.5688          0.3304
+2024-10-31 22998        678       0.6357          0.3748
+2024-11-30 23195        699       0.5651          0.3405
+2024-12-31 23380        782       0.5844          0.3909
+2025-01-31 23472        763       0.6186          0.4020
+2025-02-28 23541        724       0.5262          0.3237
+2025-03-31 23557        662       0.6601          0.3710
+2025-04-30 23220        669       0.5546          0.3196
+2026-12-03 09:30:17,229 INFO segment performance (>= 20 positives):
+                                   segment      n  positives    auc  mean_pred  observed
+                        loan_age_band=0-6m  41091       1529 0.8882     0.0347    0.0372
+                      loan_age_band=13-24m  61576       1998 0.8811     0.0293    0.0324
+                        loan_age_band=25m+  71737       1398 0.8651     0.0173    0.0195
+                       loan_age_band=7-12m  34247       1326 0.8755     0.0373    0.0387
+                         vintage_year=2021  27484        487 0.8666     0.0167    0.0177
+                         vintage_year=2022  49548       1039 0.8672     0.0182    0.0210
+                         vintage_year=2023  62521       2132 0.8830     0.0308    0.0341
+                         vintage_year=2024  62883       2374 0.8783     0.0359    0.0378
+                         vintage_year=2025   6215        219 0.8976     0.0320    0.0352
+                            region=Central   8981        292 0.8751     0.0284    0.0325
+                               region=East  13228        475 0.8843     0.0287    0.0359
+                              region=North  30056       1000 0.8871     0.0291    0.0333
+                              region=South 118180       3351 0.8780     0.0271    0.0284
+                               region=West  38206       1133 0.8920     0.0270    0.0297
+             employment_type=agriculturist  21605        861 0.8663     0.0383    0.0399
+                  employment_type=salaried  65168       1366 0.8830     0.0190    0.0210
+    employment_type=self_employed_business  53234       1628 0.8818     0.0277    0.0306
+employment_type=self_employed_professional  15804        300 0.8759     0.0186    0.0190
+        employment_type=transport_operator  52840       2096 0.8760     0.0362    0.0397
+2026-12-03 09:30:17,303 INFO sample collections worklist, snapshot 2025-04-30 (top 8 of 2322 accounts):
+ loan_id   snapshot   tier  risk_score  dpd  max_dpd_3m  unpaid_overdue_instalments                                                            recommended_action  human_review_field_visit
+   32080 2025-04-30 tier_1      0.9706   24          24                           1 Priority outreach: collections officer call and payment-difficulty assessment                      True
+   32052 2025-04-30 tier_1      0.9679   22          22                           1 Priority outreach: collections officer call and payment-difficulty assessment                      True
+   33491 2025-04-30 tier_1      0.9637   22          22                           1 Priority outreach: collections officer call and payment-difficulty assessment                      True
+   33465 2025-04-30 tier_1      0.9544   27          27                           1 Priority outreach: collections officer call and payment-difficulty assessment                      True
+   26100 2025-04-30 tier_1      0.9528   27          27                           1 Priority outreach: collections officer call and payment-difficulty assessment                      True
+   29376 2025-04-30 tier_1      0.9500   29          29                           1 Priority outreach: collections officer call and payment-difficulty assessment                      True
+   23043 2025-04-30 tier_1      0.9496   28         118                           1 Priority outreach: collections officer call and payment-difficulty assessment                      True
+   33416 2025-04-30 tier_1      0.9454   28          28                           1 Priority outreach: collections officer call and payment-difficulty assessment                      True
+2026-12-03 09:30:17,342 INFO done; test flag written

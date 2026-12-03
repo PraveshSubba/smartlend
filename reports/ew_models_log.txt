@@ -1,0 +1,61 @@
+2026-12-03 09:22:13,894 INFO 23 features | train 358586 rows | valid 128571 rows (3370 positives)
+2026-12-03 09:22:30,741 INFO logreg grid (validation):
+    C  roc_auc  pr_auc  brier
+0.001   0.8786  0.4978 0.0164
+0.003   0.8782  0.4972 0.0165
+0.010   0.8778  0.4967 0.0165
+0.030   0.8778  0.4964 0.0165
+2026-12-03 09:22:31,168 INFO logreg selected: {'C': 0.001}
+2026-12-03 09:25:07,301 INFO random_forest grid (validation):
+ n_estimators  min_samples_leaf max_features  roc_auc  pr_auc  brier
+          150               100         sqrt   0.8795  0.5009 0.0164
+          150               100          0.4   0.8771  0.5030 0.0164
+          150               400         sqrt   0.8804  0.4939 0.0165
+          150               400          0.4   0.8807  0.5003 0.0164
+2026-12-03 09:25:07,687 INFO random_forest selected: {'n_estimators': 150, 'min_samples_leaf': 100, 'max_features': 0.4}
+2026-12-03 09:25:40,116 INFO xgboost grid (validation):
+ max_depth  learning_rate  n_estimators  roc_auc  pr_auc  brier
+         3            0.1           150   0.8838  0.5082 0.0163
+         3            0.1           300   0.8825  0.5065 0.0163
+         5            0.1           150   0.8816  0.5053 0.0164
+         5            0.1           300   0.8779  0.5025 0.0164
+2026-12-03 09:25:40,527 INFO xgboost selected: {'max_depth': 3, 'learning_rate': 0.1, 'n_estimators': 150}
+2026-12-03 09:25:40,894 INFO validation comparison:
+                  logreg  random_forest  xgboost  rule_current_dpd
+roc_auc           0.8786         0.8771   0.8838            0.7483
+pr_auc            0.4978         0.5030   0.5082            0.4373
+ks                0.5872         0.5928   0.5992            0.4969
+brier             0.0164         0.0164   0.0163               NaN
+auc_current_only  0.7626         0.7594   0.7730            0.4992
+auc_already_late  0.6820         0.6789   0.6883            0.6519
+recall@2pct       0.5053         0.5018   0.5045            0.4979
+precision@2pct    0.6624         0.6577   0.6612            0.6527
+recall@5pct       0.5896         0.5979   0.5967            0.5208
+precision@5pct    0.3091         0.3134   0.3128            0.2730
+recall@10pct      0.6644         0.6742   0.6733            0.5451
+precision@10pct   0.1741         0.1767   0.1765            0.1429
+2026-12-03 09:26:38,316 INFO loan-clustered bootstrap, 95% interval of (model - logreg):
+model_vs_logreg  metric  estimate  ci_low  ci_high
+  random_forest  pr_auc    0.0052 -0.0008   0.0116
+  random_forest roc_auc   -0.0016 -0.0044   0.0006
+        xgboost  pr_auc    0.0105  0.0051   0.0159
+        xgboost roc_auc    0.0051  0.0032   0.0070
+2026-12-03 09:26:38,346 INFO CHAMPION = xgboost (challengers with PR-AUC interval above 0: ['xgboost'])
+2026-12-03 09:26:39,716 INFO calibration of xgboost (validation, 5-fold grouped by loan):
+  method  log_loss     ece  cal_slope  mean_pred
+    none   0.07328 0.00122    0.97586    0.02657
+   platt   0.07329 0.00073    0.99916    0.02621
+isotonic   0.07356 0.00054    0.98744    0.02624
+2026-12-03 09:26:39,751 INFO chosen calibrator: none
+2026-12-03 09:26:39,757 INFO XGBoost gain importance (top 10):
+n_unpaid_overdue                  0.8964
+late_share_6                      0.0362
+dpd                               0.0251
+bureau_score                      0.0063
+avg_days_late_6                   0.0055
+ontime_ratio_all                  0.0043
+previous_delinquency_count        0.0041
+max_dpd_6m                        0.0033
+emi_to_income                     0.0032
+vehicle_category_passenger_car    0.0026
+2026-12-03 09:26:39,943 INFO saved candidates, calibrator and selection

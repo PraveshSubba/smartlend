@@ -1,0 +1,20 @@
+{
+  "champion": "xgboost",
+  "calibrator": "none",
+  "best_params": {
+    "logreg": {
+      "C": 0.001
+    },
+    "random_forest": {
+      "n_estimators": 150,
+      "min_samples_leaf": 100,
+      "max_features": 0.4
+    },
+    "xgboost": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "n_estimators": 150
+    }
+  },
+  "rule": "logreg unless challenger PR-AUC bootstrap interval (by loan) is entirely above 0"
+}

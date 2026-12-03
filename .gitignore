@@ -10,3 +10,5 @@ models/*.pkl
 models/*.joblib
 *.egg-info/
 reports/*.txtreports/.test_evaluated
+reports/.ew_test_evaluated
+reports/*.log
