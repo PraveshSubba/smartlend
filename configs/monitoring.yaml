@@ -1,0 +1,17 @@
+# Thresholds are conventions and simulation assumptions, not Sundaram Finance policy.
+psi:
+  n_bins: 10
+  max_categories: 10          # numeric features with at most this many distinct values are treated as categories
+  warn: 0.10
+  alert: 0.25
+  red_feature_count: 3        # window is red on features if at least this many monitored features exceed `alert`
+calibration:
+  ratio_band: [0.85, 1.15]    # observed/predicted outside this band is practically significant
+  alpha: 0.05                 # Wilson interval level for statistical significance
+performance:
+  max_auc_drop: 0.03          # vs validation AUC
+  min_positives: 100          # below this, period AUC is not evaluated
+  segment_min_positives: 30
+  segment_window_periods: 3
+retraining_review:
+  consecutive_periods: 2

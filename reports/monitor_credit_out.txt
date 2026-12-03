@@ -1,0 +1,65 @@
+2026-12-03 09:53:10,419 INFO module=credit champion=logreg challenger=xgboost | reference (train) n=16236 | 6 monitoring periods | validation AUC (reference) = 0.8830
+2026-12-03 09:53:10,452 INFO target drift: outcome rate by period (all periods):
+        split     n  positives    rate
+period                                
+2021Q1  train  1821        125  0.0686
+2021Q2  train  2068        135  0.0653
+2021Q3  train  2090        160  0.0766
+2021Q4  train  2087        167  0.0800
+2022Q1  train  2044        166  0.0812
+2022Q2  train  2060        144  0.0699
+2022Q3  train  1991        134  0.0673
+2022Q4  train  2075        134  0.0646
+2023Q1  valid  2064        143  0.0693
+2023Q2  valid  2025        137  0.0677
+2023Q3  valid  2083        134  0.0643
+2023Q4   test  2140        127  0.0593
+2024Q1   test  2045        132  0.0645
+2024Q2   test  2069        169  0.0817
+2026-12-03 09:53:10,887 INFO PSI noise floor (random half of train vs the other half): max 0.0051, mean 0.0014
+2026-12-03 09:53:11,477 INFO period report (status roll-up excludes structural features none):
+period split    n  positives  observed  mean_pred  ratio  cal_flag    auc  auc_drop  score_psi  max_feature_psi        top_feature  n_feat_amber  n_feat_red status
+2023Q1 valid 2064        143    0.0693     0.0682 1.0156     False 0.8818    0.0012     0.0060           0.0105      emi_to_income             0           0  green
+2023Q2 valid 2025        137    0.0677     0.0718 0.9425     False 0.8882   -0.0052     0.0020           0.0137 log_monthly_income             0           0  green
+2023Q3 valid 2083        134    0.0643     0.0700 0.9185     False 0.8793    0.0037     0.0071           0.0108  log_vehicle_value             0           0  green
+2023Q4  test 2140        127    0.0593     0.0692 0.8578     False 0.8637    0.0193     0.0051           0.0096      emi_to_income             0           0  green
+2024Q1  test 2045        132    0.0645     0.0682 0.9465     False 0.8839   -0.0009     0.0054           0.0113 age_at_application             0           0  green
+2024Q2  test 2069        169    0.0817     0.0759 1.0759     False 0.8704    0.0126     0.0056           0.0078 active_loans_count             0           0  green
+2026-12-03 09:53:11,481 INFO champion vs challenger AUC by period:
+period    auc  challenger_auc    diff
+2023Q1 0.8818          0.8815 -0.0003
+2023Q2 0.8882          0.8853 -0.0029
+2023Q3 0.8793          0.8797  0.0004
+2023Q4 0.8637          0.8616 -0.0021
+2024Q1 0.8839          0.8866  0.0028
+2024Q2 0.8704          0.8699 -0.0006
+2026-12-03 09:53:11,483 INFO retraining review rule (flag persisting 2 periods): period recommended_action
+2023Q1          No action
+2023Q2          No action
+2023Q3          No action
+2023Q4          No action
+2024Q1          No action
+2024Q2          No action
+2026-12-03 09:53:11,490 INFO feature drift summary (top 10 of 19):
+                      max_psi  mean_psi  periods_amber  periods_red
+log_monthly_income     0.0137    0.0064              0            0
+age_at_application     0.0113    0.0049              0            0
+log_vehicle_value      0.0108    0.0050              0            0
+emi_to_income          0.0105    0.0061              0            0
+log_principal          0.0100    0.0049              0            0
+business_vintage_yrs   0.0091    0.0062              0            0
+ltv                    0.0087    0.0049              0            0
+vehicle_age            0.0084    0.0061              0            0
+active_loans_count     0.0078    0.0030              0            0
+dti                    0.0077    0.0055              0            0
+2026-12-03 09:53:11,579 INFO segment performance, last 3 periods pooled (2023Q4 -> 2024Q2):
+                               segment    n  positives  observed  mean_pred  ratio    auc
+                           region=East  409         33    0.0807     0.0692 1.1662 0.8511
+                          region=North  967         88    0.0910     0.0735 1.2386 0.8519
+                          region=South 3468        214    0.0617     0.0726 0.8497 0.8840
+                           region=West 1140         73    0.0640     0.0662 0.9670 0.8806
+         employment_type=agriculturist  722         81    0.1122     0.1191 0.9421 0.8379
+              employment_type=salaried 1871         71    0.0379     0.0362 1.0474 0.9008
+employment_type=self_employed_business 1533         97    0.0633     0.0608 1.0400 0.8661
+    employment_type=transport_operator 1695        166    0.0979     0.1068 0.9172 0.8546
+2026-12-03 09:53:12,721 INFO saved reports and figure
