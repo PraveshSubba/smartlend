@@ -1,0 +1,14 @@
+# Collections prioritisation. Simulation assumptions, not Sundaram Finance policy.
+version: 1
+tiers:                       # top_share is cumulative: tier_2 = ranks between 2% and 5%
+  - {name: tier_1, top_share: 0.02, action: "Priority outreach: collections officer call and payment-difficulty assessment"}
+  - {name: tier_2, top_share: 0.05, action: "Customer-service follow-up call"}
+  - {name: tier_3, top_share: 0.10, action: "Automated reminder before the next due date"}
+default_action: "No action; routine monitoring"
+field_visit_review:
+  min_tier: tier_1
+  min_dpd: 15
+  note: "Flag for HUMAN review only. The model never triggers field visits or escalation."
+principles:
+  - "Prioritisation, not punishment: no coercive or automated escalation."
+  - "Escalation to an authorised collections team requires a human decision." 
