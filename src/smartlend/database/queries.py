@@ -25,3 +25,13 @@ def load_credit_risk_base(engine: Engine | None = None) -> pd.DataFrame:
     df["defaulted_12m"] = df["defaulted_12m"].astype(int)
     df["disbursement_date"] = pd.to_datetime(df["disbursement_date"])
     return df
+
+def load_ew_snapshots(engine: Engine | None = None) -> pd.DataFrame:
+    """Early-warning snapshot table, ordered by snapshot date."""
+    engine = engine or get_engine()
+    with engine.connect() as conn:
+        df = pd.read_sql(text("SELECT * FROM lending.ew_snapshots ORDER BY as_of_date, loan_id"), conn)
+    df["as_of_date"] = pd.to_datetime(df["as_of_date"])
+    df["disbursement_date"] = pd.to_datetime(df["disbursement_date"])
+    df["reaches_30dpd_60d"] = df["reaches_30dpd_60d"].astype(int)
+    return df

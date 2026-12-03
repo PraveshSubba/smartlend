@@ -1,0 +1,43 @@
+target: reaches_30dpd_60d
+time_column: as_of_date
+id_columns: [loan_id]
+
+label:
+  dpd_threshold: 30            # event = DPD >= 30
+  horizon_days: 60
+  eligible_dpd_max: 29         # snapshots already at 30+ are excluded
+
+split:
+  train_end: "2023-10-31"      # >= horizon gap before validation (label windows must not overlap)
+  valid_start: "2024-01-01"
+  valid_end: "2024-06-30"
+  test_start: "2024-08-31"     # >= horizon gap after validation
+  test_end: "2025-04-30"       # last snapshot whose 60-day window ends before the data cutoff
+
+feature_groups:
+  behaviour:
+    enabled: true
+    numeric: [dpd, dpd_lag1, dpd_lag2, dpd_lag3, dpd_change_1m, max_dpd_3m, max_dpd_6m,
+              months_in_arrears_6m, months_30plus_to_date, late_share_6, avg_days_late_6,
+              max_days_late_6, n_unpaid_overdue, ontime_ratio_all, has_instalment_history]
+    categorical: []
+  account:
+    enabled: true
+    numeric: [loan_age_months, remaining_instalments, outstanding_ratio, tenure_months]
+    categorical: [vehicle_category]
+  origination:
+    enabled: true
+    numeric: [bureau_score, previous_delinquency_count, emi_to_income]
+    categorical: []
+
+capacity:
+  review_shares: [0.02, 0.05, 0.10]    # share of eligible accounts collections can contact each month
+
+excluded:
+  reaches_30dpd_60d: target
+  loan_id: identifier
+  as_of_date: time key
+  disbursement_date: time key
+  vintage_year: segment analysis only
+  region: segment analysis only (location proxy)
+  employment_type: segment analysis only
