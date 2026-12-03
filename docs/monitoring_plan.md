@@ -4,7 +4,7 @@
 |---|---|---|
 | Window | disbursement quarter | snapshot month |
 | Reference | training split | training split |
-| Inputs | PSI per feature, missingness included | same; loan_age and remaining_instalments are structural (book seasoning), reported but not alerting |
+| Inputs | PSI per feature, missingness included | same; loan_age, remaining_instalments and outstanding_ratio are structural (book seasoning), reported but not alerting |
 | Score | PSI of predicted PD | same |
 | Outcome | default rate by cohort (labels mature after 12 months) | positive rate by month (labels mature after 60 days) |
 | Calibration | observed vs predicted; flag only if the Wilson interval excludes the prediction AND ratio is outside 0.85-1.15 | same |

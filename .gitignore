@@ -9,7 +9,24 @@ data/synthetic/
 models/*.pkl
 models/*.joblib
 *.egg-info/
-reports/*.txtreports/.test_evaluated
-reports/.ew_test_evaluated
+reports/*.txt
+reports/.test_evaluated
+reports/.new_test_evaluated
 reports/*.log
 .vscode/
+# Python tooling and build output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+
+# Other virtual environments
+venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db

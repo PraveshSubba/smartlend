@@ -68,7 +68,8 @@ def setup_ew() -> dict:
     df["p_chall"] = chall.predict_proba(df[cols])[:, 1]
     # book seasoning moves these by construction; reported but excluded from the alert roll-up
     return {"df": df, "features": cols, "target": cfg["target"], "champion": champ_name,
-            "challenger": chall_name, "structural": ["loan_age_months", "remaining_instalments"]}
+            "challenger": chall_name,
+            "structural": ["loan_age_months", "remaining_instalments", "outstanding_ratio"]}
 
 
 def plot(res: pd.DataFrame, ref_auc: float, name: str, warn: float, alert: float) -> None:
