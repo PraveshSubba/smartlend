@@ -1,0 +1,12 @@
+{
+  "loan_ref": "LN-DEMO-1",
+  "disbursement_date": "2023-06-15",
+  "dpd": 22, "dpd_lag1": 0, "dpd_lag2": 0, "dpd_lag3": 0,
+  "max_dpd_3m": 22, "max_dpd_6m": 22, "months_in_arrears_6m": 1, "months_30plus_to_date": 0,
+  "n_recent": 6, "late_6": 2, "avg_days_late_6": 8.5, "max_days_late_6": 22,
+  "n_due_all": 18, "n_unpaid_overdue": 1, "n_ontime_all": 14,
+  "loan_age_months": 18, "tenure_months": 48,
+  "outstanding_principal": 520000, "principal_amount": 700000,
+  "bureau_score": 680, "previous_delinquency_count": 1, "emi_to_income": 0.34,
+  "vehicle_category": "light_commercial"
+}

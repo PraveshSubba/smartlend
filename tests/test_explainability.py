@@ -76,3 +76,10 @@ def test_format_value():
     assert format_value(0.456, "pct") == "46%"
     assert format_value(np.log(50000), "log_inr") == "Rs 50,000"
     assert format_value(1, "flag") == "Yes"
+
+def test_cached_explainer_matches_linear_shap():
+    from smartlend.explainability.shap_utils import LinearShapExplainer
+    df, model = _fit()
+    a = linear_shap(model, df, df.iloc[:15])
+    b = LinearShapExplainer(model, df).explain(df.iloc[:15])
+    assert np.allclose(a.values, b.values) and a.base_value == pytest.approx(b.base_value)

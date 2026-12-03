@@ -53,3 +53,9 @@ def test_cluster_bootstrap_detects_better_scorer():
     good, bad = y * 0.4 + rng.random(len(y)) * 0.6, rng.random(len(y))
     r = cluster_bootstrap(y, good, loans, score_b=bad, metric="roc_auc", n_boot=100)
     assert r["ci_low"] > 0
+
+def test_assign_tiers_by_cutoffs():
+    from smartlend.models.ew_policy import assign_tiers_by_cutoffs
+    cut = {"tier_1": 0.5, "tier_2": 0.2, "tier_3": 0.1}
+    out = assign_tiers_by_cutoffs([0.9, 0.5, 0.3, 0.15, 0.01], TIERS, cut)
+    assert list(out) == ["tier_1", "tier_1", "tier_2", "tier_3", "none"]

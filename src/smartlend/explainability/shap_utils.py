@@ -28,6 +28,22 @@ class ShapResult:
 def sigmoid(x: float) -> float:
     return float(1.0 / (1.0 + np.exp(-x)))
 
+class LinearShapExplainer:
+    """Exact linear SHAP with the background mean computed ONCE (cheap per-request explanations)."""
+
+    def __init__(self, model: Pipeline, background: pd.DataFrame):
+        self.prep, clf = model.named_steps["prep"], model.named_steps["clf"]
+        xb = self.prep.transform(background)
+        self.columns = list(xb.columns)
+        self.coef = clf.coef_[0]
+        self.mean_b = xb.to_numpy().mean(axis=0)
+        self.base_value = float(clf.intercept_[0] + self.mean_b @ self.coef)
+
+    def explain(self, X: pd.DataFrame) -> ShapResult:
+        xt = self.prep.transform(X)
+        values = (xt.to_numpy() - self.mean_b) * self.coef
+        return ShapResult(list(xt.columns), values, self.base_value, xt)
+
 def linear_shap(model: Pipeline, background: pd.DataFrame, X: pd.DataFrame) -> ShapResult:
     """Exact SHAP for a pipeline (prep -> LogisticRegression).
 
@@ -42,7 +58,7 @@ def linear_shap(model: Pipeline, background: pd.DataFrame, X: pd.DataFrame) -> S
     mean_b = xb.to_numpy().mean(axis=0)
     values = (xt.to_numpy() - mean_b) * coef
     base = float(clf.intercept_[0] + mean_b @ coef)
-    return ShapResult(list(xt.columns), values, base, xt)
+    return LinearShapExplainer(model, background).explain(X)
 
 def original_feature(name: str, categorical: list[str]) -> str:
     """Map a transformed column back to its source feature (missing indicators and one-hot dummies)."""

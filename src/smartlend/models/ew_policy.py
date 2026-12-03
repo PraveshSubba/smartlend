@@ -37,3 +37,11 @@ def actions_for(tiers, dpd, policy: dict) -> tuple[list[str], list[bool]]:
     actions = [amap.get(t, policy["default_action"]) for t in tiers]
     review = [bool(t == fv["min_tier"] and d >= fv["min_dpd"]) for t, d in zip(tiers, dpd)]
     return actions, review
+
+def assign_tiers_by_cutoffs(scores, tiers: list[dict], cutoffs: dict[str, float]) -> np.ndarray:
+    """Tier from fixed score cutoffs (single-account scoring). Narrowest tier overwrites wider ones."""
+    s = np.asarray(scores, dtype=float)
+    out = np.full(len(s), "none", dtype=object)
+    for t in reversed(tiers):
+        out[s >= cutoffs[t["name"]]] = t["name"]
+    return out

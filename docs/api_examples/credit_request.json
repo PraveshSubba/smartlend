@@ -1,0 +1,18 @@
+{
+  "application_ref": "DEMO-001",
+  "age_at_application": 38,
+  "employment_type": "transport_operator",
+  "business_vintage_yrs": 6.0,
+  "monthly_income": 60000,
+  "bureau_score": 690,
+  "active_loans_count": 1,
+  "existing_monthly_obligations": 5000,
+  "previous_defaults_count": 0,
+  "previous_delinquency_count": 1,
+  "vehicle_category": "light_commercial",
+  "vehicle_value": 900000,
+  "vehicle_age": 0,
+  "principal_amount": 700000,
+  "tenure_months": 48,
+  "interest_rate_pct": 13.5
+}

@@ -1,0 +1,14 @@
+host: 127.0.0.1
+port: 8000
+log_level: INFO
+max_batch_size: 1000
+versions: {credit: "v1", early_warning: "v1"}
+
+# Ranges from the simulator's design (see docs/simulation_design.md). Outside them the model extrapolates.
+credit_training_ranges:
+  age_at_application: [21, 65]
+  tenure_months: [12, 60]
+  vehicle_age: [0, 9]
+  emi_to_income: [0.0, 0.85]
+ew_training_ranges:
+  tenure_months: [12, 60]
