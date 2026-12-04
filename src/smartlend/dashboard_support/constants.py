@@ -21,3 +21,4 @@ EW_FLOAT_FIELDS = {"avg_days_late_6", "max_days_late_6", "outstanding_principal"
 EW_API_FIELDS = sorted(EW_INT_FIELDS | EW_FLOAT_FIELDS) + ["vehicle_category"]
 
 TIER_ORDER = ["tier_1", "tier_2", "tier_3", "none"]
+TIER_LABEL = {"tier_1": "Tier 1", "tier_2": "Tier 2", "tier_3": "Tier 3", "none": "No tier"}

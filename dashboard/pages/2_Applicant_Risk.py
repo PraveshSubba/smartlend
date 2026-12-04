@@ -1,91 +1,126 @@
-import pandas as pd
+import json
+
 import streamlit as st
 
 from smartlend.dashboard_support.api_client import ApiError
-from smartlend.dashboard_support.constants import BAND_STYLE, EMPLOYMENT_TYPES, VEHICLE_CATEGORIES
+from smartlend.dashboard_support.components import kpi_row, pd_gauge, reasons_chart, risk_banner, show
+from smartlend.dashboard_support.constants import EMPLOYMENT_TYPES, RUPEE, VEHICLE_CATEGORIES
 from smartlend.dashboard_support.fmt import fmt_pct
+from smartlend.dashboard_support.presets import PRESETS, api_from_state, state_from_api
+from smartlend.dashboard_support.theme import BLUE, TEAL
 from smartlend.dashboard_support.ui import api_client, page_header
 
-page_header("Applicant risk assessment", "\U0001F9FE")
-st.write("Enter the application details. The score, band, reasons and next step come from the API.")
+page_header("Applicant risk assessment", ":material/fact_check:",
+            "Enter an application. The score, band, reasons and next step come from the API.")
 
-with st.form("credit_form"):
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        ref = st.text_input("Application reference", "DEMO-001")
-        age = st.number_input("Age", 18, 100, 38)
-        employment = st.selectbox("Employment type", EMPLOYMENT_TYPES, index=3)
-        has_income = st.checkbox("Monthly income documented", True)
-        income = st.number_input("Monthly income", 0.0, 10_000_000.0, 60_000.0, step=1_000.0)
-        has_vintage = st.checkbox("Years in business known", True)
-        vintage = st.number_input("Years in business", 0.0, 80.0, 6.0, step=0.5)
-    with c2:
-        has_bureau = st.checkbox("Bureau score available", True)
-        bureau = st.slider("Bureau score", 300, 900, 690)
-        active_loans = st.number_input("Active loans", 0, 50, 1)
-        obligations = st.number_input("Existing monthly obligations", 0.0, 10_000_000.0, 5_000.0, step=500.0)
-        prev_def = st.number_input("Previous defaults", 0, 50, 0)
-        prev_del = st.number_input("Previous delinquent episodes", 0, 200, 1)
-    with c3:
-        category = st.selectbox("Vehicle category", VEHICLE_CATEGORIES, index=2)
-        veh_value = st.number_input("Vehicle value", 1_000.0, 100_000_000.0, 900_000.0, step=10_000.0)
-        veh_age = st.number_input("Vehicle age (years)", 0, 40, 0)
-        principal = st.number_input("Loan amount", 1_000.0, 100_000_000.0, 700_000.0, step=10_000.0)
-        tenure = st.number_input("Tenure (months)", 6, 120, 48)
-        rate = st.number_input("Quoted annual rate (%)", 0.0, 60.0, 13.5, step=0.25)
-    submitted = st.form_submit_button("Assess risk")
+if "f_age" not in st.session_state:
+    st.session_state.update(state_from_api(PRESETS["Typical transport operator"]))
 
-if submitted:
-    if principal > veh_value:
-        st.error("Loan amount cannot exceed vehicle value.")
-    elif has_income and income <= 0:
-        st.error("Enter a monthly income above zero, or untick 'Monthly income documented'.")
+
+def _load_preset() -> None:
+    name = st.session_state.get("f_preset")
+    if name in PRESETS:
+        st.session_state.update(state_from_api(PRESETS[name]))
+
+
+left, right = st.columns([5, 7], gap="large")
+
+with left:
+    st.selectbox("Load an example applicant", ["Choose..."] + list(PRESETS), key="f_preset", on_change=_load_preset)
+
+    with st.container(border=True):
+        st.markdown("**Applicant**")
+        st.text_input("Application reference", key="f_ref")
+        a, b = st.columns(2)
+        a.number_input("Age", min_value=18, max_value=100, step=1, key="f_age")
+        b.selectbox("Employment type", EMPLOYMENT_TYPES, key="f_emp")
+        st.checkbox("Monthly income documented", key="f_income_known")
+        st.number_input(f"Monthly income ({RUPEE})", min_value=0.0, step=1000.0, key="f_income",
+                        disabled=not st.session_state["f_income_known"])
+        st.checkbox("Years in business known", key="f_vintage_known")
+        st.number_input("Years in business", min_value=0.0, max_value=80.0, step=0.5, key="f_vintage",
+                        disabled=not st.session_state["f_vintage_known"])
+
+    with st.container(border=True):
+        st.markdown("**Credit history**")
+        st.checkbox("Bureau score available", key="f_bureau_known")
+        st.slider("Bureau score", min_value=300, max_value=900, key="f_bureau",
+                  disabled=not st.session_state["f_bureau_known"])
+        a, b = st.columns(2)
+        a.number_input("Active loans", min_value=0, max_value=50, step=1, key="f_active")
+        b.number_input(f"Existing monthly obligations ({RUPEE})", min_value=0.0, step=500.0, key="f_obl")
+        a, b = st.columns(2)
+        a.number_input("Previous defaults", min_value=0, max_value=50, step=1, key="f_pdef")
+        b.number_input("Previous delinquent episodes", min_value=0, max_value=200, step=1, key="f_pdel")
+
+    with st.container(border=True):
+        st.markdown("**Vehicle and loan**")
+        a, b = st.columns(2)
+        a.selectbox("Vehicle category", VEHICLE_CATEGORIES, key="f_cat")
+        b.number_input("Vehicle age (years)", min_value=0, max_value=40, step=1, key="f_vage")
+        a, b = st.columns(2)
+        a.number_input(f"Vehicle value ({RUPEE})", min_value=1000.0, step=10000.0, key="f_vval")
+        b.number_input(f"Loan amount ({RUPEE})", min_value=1000.0, step=10000.0, key="f_principal")
+        a, b = st.columns(2)
+        a.number_input("Tenure (months)", min_value=6, max_value=120, step=1, key="f_tenure")
+        b.number_input("Quoted annual rate (%)", min_value=0.0, max_value=60.0, step=0.25, key="f_rate")
+
+    run = st.button("Assess risk", type="primary")
+
+with right:
+    if run:
+        payload = api_from_state(st.session_state)
+        if payload["principal_amount"] > payload["vehicle_value"]:
+            st.error("Loan amount cannot exceed vehicle value.")
+        elif payload["monthly_income"] is not None and payload["monthly_income"] <= 0:
+            st.error("Enter a monthly income above zero, or untick 'Monthly income documented'.")
+        else:
+            try:
+                with st.spinner("Scoring..."):
+                    st.session_state["credit_result"] = {"payload": payload,
+                                                         "result": api_client().credit_predict(payload)}
+            except ApiError as exc:
+                st.session_state.pop("credit_result", None)
+                st.error(str(exc))
+
+    saved = st.session_state.get("credit_result")
+    if not saved:
+        st.info("Choose an example or fill in the form, then press **Assess risk**.")
     else:
-        payload = {
-            "application_ref": ref or None, "age_at_application": int(age), "employment_type": employment,
-            "business_vintage_yrs": float(vintage) if has_vintage else None,
-            "monthly_income": float(income) if has_income else None,
-            "bureau_score": int(bureau) if has_bureau else None,
-            "active_loans_count": int(active_loans), "existing_monthly_obligations": float(obligations),
-            "previous_defaults_count": int(prev_def), "previous_delinquency_count": int(prev_del),
-            "vehicle_category": category, "vehicle_value": float(veh_value), "vehicle_age": int(veh_age),
-            "principal_amount": float(principal), "tenure_months": int(tenure), "interest_rate_pct": float(rate)}
-        try:
-            with st.spinner("Scoring..."):
-                st.session_state["credit_result"] = api_client().credit_predict(payload)
-        except ApiError as exc:
-            st.session_state.pop("credit_result", None)
-            st.error(str(exc))
+        res = saved["result"]
+        if saved["payload"] != api_from_state(st.session_state):
+            st.warning("Inputs changed since this assessment. Press Assess risk to refresh.")
+        band, t = res["risk_band"], res["thresholds"]
+        risk_banner(band, f"Risk band: {band.upper()}", res["suggested_next_step"])
 
-res = st.session_state.get("credit_result")
-if res:
-    st.divider()
-    m = st.columns(3)
-    m[0].metric("Probability of default (90+ DPD within 12 months)", fmt_pct(res["probability_of_default"]))
-    m[1].metric("Reference level", fmt_pct(res["reference_probability"]),
-                help="Sigmoid of the average log-odds in the training data. The reasons below are measured against it.")
-    m[2].metric("Band thresholds", f"{fmt_pct(res['thresholds']['medium'])} / {fmt_pct(res['thresholds']['high'])}",
-                help="Medium / high. Set from a cost break-even rule and review capacity, frozen before test evaluation.")
-    getattr(st, BAND_STYLE[res["risk_band"]])(f"Risk band: {res['risk_band'].upper()}. {res['suggested_next_step']}")
-    for w in res["warnings"]:
-        st.warning(w)
+        g, m = st.columns([3, 2])
+        with g:
+            st.markdown("**Probability of default** (90+ DPD within 12 months)")
+            show(pd_gauge(res["probability_of_default"], t["medium"], t["high"]))
+        with m:
+            kpi_row([{"label": "Probability of default", "value": fmt_pct(res["probability_of_default"]),
+                      "sub": "calibrated", "accent": BLUE}])
+            st.write("")
+            kpi_row([{"label": "Reference level", "value": fmt_pct(res["reference_probability"]),
+                      "sub": "the reasons are measured against this", "accent": TEAL}])
+            st.caption(f"Band thresholds: medium from {fmt_pct(t['medium'])}, high from {fmt_pct(t['high'])}.")
 
-    left, right = st.columns(2)
-    with left:
-        st.markdown("**Increases risk**")
-        for it in res["increases_risk"]:
-            st.write(f"+ {it['label']}: {it['display_value']} ({it['effect_log_odds']:+.2f})")
-    with right:
-        st.markdown("**Reduces risk**")
-        for it in res["reduces_risk"]:
-            st.write(f"- {it['label']}: {it['display_value']} ({it['effect_log_odds']:+.2f})")
-    eff = pd.DataFrame([{"factor": i["label"], "effect (log-odds)": i["effect_log_odds"]}
-                        for i in res["increases_risk"] + res["reduces_risk"]]).set_index("factor")
-    st.bar_chart(eff)
-    st.caption(res["explanation_note"])
+        for w in res["warnings"]:
+            st.warning(w)
 
-    with st.expander("Derived features and model details"):
-        st.dataframe(pd.DataFrame({"feature": list(res["derived_features"]),
-                                   "value": [str(v) for v in res["derived_features"].values()]}), hide_index=True)
-        st.json(res["scoring_model"])
-    st.caption(res["decision_support_only"])
+        tab_why, tab_detail = st.tabs(["Why this score", "Details"])
+        with tab_why:
+            show(reasons_chart(res["increases_risk"], res["reduces_risk"]))
+            st.caption(res["explanation_note"])
+        with tab_detail:
+            d = res["derived_features"]
+            kpi_row([{"label": "EMI", "value": f"{RUPEE}{d['emi']:,.0f}", "sub": "monthly"},
+                     {"label": "Loan to value", "value": fmt_pct(d["ltv"], 0)},
+                     {"label": "EMI to income", "value": fmt_pct(d["emi_to_income"], 0)},
+                     {"label": "Debt to income", "value": fmt_pct(d["dti"], 0)}])
+            st.write("")
+            st.json(res["scoring_model"])
+            st.download_button("Download assessment (JSON)", json.dumps(res, indent=2).encode("utf-8"),
+                               file_name=f"assessment_{res.get('application_ref') or 'application'}.json",
+                               mime="application/json")
+        st.caption(res["decision_support_only"])
