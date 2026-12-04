@@ -11,7 +11,7 @@ models/*.joblib
 *.egg-info/
 reports/*.txt
 reports/.test_evaluated
-reports/.new_test_evaluated
+reports/.ew_test_evaluated
 reports/*.log
 .vscode/
 # Python tooling and build output

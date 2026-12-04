@@ -80,3 +80,11 @@ def require_files(*paths):
     missing = [p for p in paths if not (ROOT / p).exists()]
     if missing:
         pytest.skip(f"artifacts missing: {missing}")
+
+def pytest_collection_modifyitems(config, items):
+    """Marker policy: every test is 'integration' (needs models/database) or 'unit' (everything else)."""
+    for item in items:
+        if item.path.name in {"test_api.py"} and item.get_closest_marker("integration") is None:
+            item.add_marker(pytest.mark.integration)        # loads the real saved models
+        if item.get_closest_marker("integration") is None:
+            item.add_marker(pytest.mark.unit)
