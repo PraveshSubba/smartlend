@@ -109,7 +109,7 @@ figures are assumptions; segment samples are small; early-warning requests need 
 
 ## References
 
-Regulatory and business context was checked against RBI and Sundaram Finance public documents (RBI NBFC
+Regulatory and business context was checked against RBI and public documents (RBI NBFC
 income-recognition, asset-classification and provisioning directions; Sundaram Finance annual reports). Check the
 current text and effective dates before relying on them. Our targets are modelling definitions, not regulatory
 NPA classification.
