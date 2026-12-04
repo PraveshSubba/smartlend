@@ -46,3 +46,37 @@ def ew_payload():
                 "emi_to_income": 0.3, "vehicle_category": "light_commercial"}
         return {**base, **overrides}
     return make
+
+@pytest.fixture(scope="session")
+def db_engine():
+    """Real PostgreSQL engine, or skip when the database is not reachable."""
+    try:
+        from sqlalchemy import text
+
+        from smartlend.database.connection import get_engine
+        engine = get_engine()
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return engine
+    except Exception as exc:                      # connection refused, missing env vars, etc.
+        pytest.skip(f"PostgreSQL not reachable: {type(exc).__name__}")
+
+
+@pytest.fixture(scope="session")
+def db_loaded(db_engine):
+    """The lending schema holds the generated data, or skip."""
+    from sqlalchemy import text
+    with db_engine.connect() as conn:
+        try:
+            n = conn.execute(text("SELECT COUNT(*) FROM lending.loans")).scalar()
+        except Exception:
+            pytest.skip("lending.loans does not exist: run scripts/init_db.py and scripts/load_data.py")
+    if not n:
+        pytest.skip("lending.loans is empty: run scripts/load_data.py")
+    return db_engine
+
+
+def require_files(*paths):
+    missing = [p for p in paths if not (ROOT / p).exists()]
+    if missing:
+        pytest.skip(f"artifacts missing: {missing}")

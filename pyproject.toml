@@ -13,3 +13,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
 testpaths = ["tests"]
+markers = [
+    "integration: needs PostgreSQL and/or trained model files",
+    "unit: fast tests with no external services",
+]
